@@ -6,11 +6,13 @@ There isn't one photo, texture or 3D model file in it. Every vine, stone, barrel
 
 ![Clos Ardelle, the hero: a bottle of red with a pen drawing of the vineyard on its label, a glass of wine and grapes on a table in the sun](preview.jpg)
 
-**Live page:** https://sam1983aing.github.io/clos-ardelle/ (after publishing)
+**Live page:** https://sam1983aing.github.io/clos-ardelle/
+
+**Detail sheet:** https://sam1983aing.github.io/clos-ardelle/sheet/
 
 ## The detail sheet
 
-Every technique from the video, in the order it shows them, is in [`sheet/`](sheet/index.html) ([read it online](https://sam1983aing.github.io/clos-ardelle/sheet/), after publishing). It starts with my starter prompt, then 16 techniques, each with a plain definition, a clip from this page, the words to use and a prompt you can copy. Some of the prompts are my real messages, cleaned up from my dictation. At the end there are 30 words to know, one sentence each, and the 18 skills from Meng To's skills library sorted by the part of the page they worked on.
+Every technique from the video, in the order it shows them, is in [`sheet/`](sheet/index.html) ([read it online](https://sam1983aing.github.io/clos-ardelle/sheet/)). It starts with my starter prompt, then 16 techniques, each with a plain definition, a clip from this page, the words to use and a prompt you can copy. Some of the prompts are my real messages, cleaned up from my dictation. At the end there are 30 words to know, one sentence each, and the 18 skills from Meng To's skills library sorted by the part of the page they worked on.
 
 ## The starter prompt
 
@@ -31,7 +33,7 @@ It's best on a laptop or desktop with a recent Chrome, Safari or Firefox. It tak
 
 ## What's in the folder
 
-This repo holds the compiled page: the same page as the approved version, with the code minified. The readable source isn't public yet, I'm teaching it first.
+This repo holds the compiled page, so you can browse it live: the same page as the approved version, with the code minified. It's not the source. The readable source isn't public, I'm keeping it for my course. What's free here is the sheet and the starter prompt.
 
 | Path | What it holds |
 |---|---|
@@ -49,7 +51,8 @@ The page's own files are about 0.6 MB once compressed. With three.js, GSAP, Leni
 
 ## Credits and licences
 
-- **The page and the sheet:** licence still to add before this goes public.
+- **The prompts are yours.** Use the starter prompt and the prompts in the sheet for your own pages, change them, share them.
+- **The page is mine.** Its code, the clips and the stills are all rights reserved. They're here so you can look around, not to copy or reuse.
 - **Clos Ardelle is fictional.** The family, the wines, the prices and the email address on the page are made up. There's nothing to order and no one to write to.
 - **Skills:** the polish used skills from [Meng To's skills library](https://github.com/MengTo/Skills). The sheet links each one at the version I used.
 - **Libraries**, loaded from CDNs: three.js 0.160.0 (MIT), GSAP 3.13 with SplitText (GreenSock standard licence), Lenis 1.1.14 (MIT).
