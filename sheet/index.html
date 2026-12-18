@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clos Ardelle detail sheet · Every technique and prompt from the video</title>
+<meta name="description" content="The starter prompt and every technique from the Clos Ardelle winery page, 100% code with Three.js. Plain definitions, clips from the page, the words to ask for, prompts to copy and the skills behind each part.">
+<meta name="theme-color" content="#eee6d6">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500,501&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=alpino@300,400,500&display=swap">
+<style>
+/* Clos Ardelle detail sheet. The page's own look: Gambetta and Alpino, cream paper, ink, clay red. */
+:root {
+  --paper: #eee6d6; --cream: #f6f1e7; --limestone: #e7e0d2; --ink: #231b16; --soft: rgba(35, 27, 22, .72); --mute: rgba(35, 27, 22, .54);
+  --rule: rgba(35, 27, 22, .14); --rule2: rgba(35, 27, 22, .26);
+  --clay: #a8442c; --clay-soft: rgba(168, 68, 44, .1); --vine: #273f26; --vine-soft: rgba(39, 63, 38, .1);
+  --disp: "Gambetta", Georgia, serif; --text: "Alpino", "Avenir Next", system-ui, sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1); --pad: 40px; --max: 1200px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--text); -webkit-font-smoothing: antialiased; padding-top: 62px; }
+::selection { background: var(--clay); color: var(--cream); }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+img, video { max-width: 100%; display: block; }
+h1, h2, h3, h4 { font-family: var(--disp); font-weight: 400; letter-spacing: -.02em; line-height: 1.02; margin: 0; }
+h1 em, h2 em { font-style: italic; color: var(--clay); }
+p { margin: 0; }
+.dot { color: var(--clay); }
+.kick { font: 500 11.5px/1.3 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); margin: 0 0 12px; }
+.lede { font-size: 20px; line-height: 1.55; color: var(--soft); max-width: 62ch; }
+.lede.small { font-size: 18px; }
+
+/* top bar */
+.bar { position: fixed; z-index: 50; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 18px; height: 62px;
+  padding: 0 max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); background: rgba(238, 230, 214, .86);
+  backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px) saturate(1.1); border-bottom: 1px solid var(--rule); }
+.mark { font: 400 23px/1 var(--disp); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+.mark i { color: var(--clay); }
+.bar-kick { font: 500 10.5px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.bar-links { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
+.bar-links a { text-decoration: none; color: var(--soft); transition: color .2s; white-space: nowrap; }
+.bar-links a:hover { color: var(--clay); }
+.bar-links a:last-child { color: var(--clay); }
+
+/* hero */
+.top, main, .end { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.hero { padding: 84px 0 40px; }
+h1 { font-size: clamp(46px, 7.2vw, 104px); max-width: 15ch; margin-bottom: 28px; }
+.stats { list-style: none; padding: 0; margin: 40px 0 0; display: flex; flex-wrap: wrap; gap: 14px 44px; }
+.stats li { display: flex; align-items: baseline; gap: 10px; }
+.stats b { font: 400 46px/1 var(--disp); letter-spacing: -.02em; color: var(--clay); }
+.stats span { font: 500 11px/1.2 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+
+/* clips and stills */
+.clip { margin: 0; }
+.clip .frame { position: relative; border-radius: 6px; overflow: hidden; background: var(--ink); box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 18px 40px -24px rgba(35, 27, 22, .45); }
+.clip video, .clip img { width: 100%; height: auto; }
+.clip .live { position: absolute; top: 12px; left: 12px; font: 500 10.5px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--cream);
+  background: rgba(35, 27, 22, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 7px 10px 7px 22px; border-radius: 2px; }
+.clip .live::before { content: ""; position: absolute; left: 10px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #d9805f; }
+.clip figcaption { font-size: 15px; line-height: 1.5; color: var(--soft); padding: 12px 2px 0; }
+.tq-media > * + * { margin-top: 24px; }
+.top > .clip { margin-bottom: 20px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pair .clip figcaption { font-size: 14px; padding-top: 8px; }
+.pair .clip figcaption b { display: block; font: 500 10.5px/1.2 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin-bottom: 2px; }
+.pair .clip:first-child .frame { filter: saturate(.92); }
+.tall .frame { max-height: 620px; overflow-y: auto; }
+
+/* start here */
+.start { padding: 90px 0 40px; border-top: 1px solid var(--rule); }
+.start-head h2, .toc-head h2, .steps-head h2 { font-size: clamp(40px, 5.4vw, 70px); margin-bottom: 18px; }
+.start-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 26px; margin-top: 36px; align-items: start; }
+.how { padding: 24px 24px 22px; border: 1px solid var(--rule2); border-radius: 4px; background: var(--limestone); }
+.how h3 { font-size: 27px; margin-bottom: 16px; }
+.how ol { margin: 0; padding: 0; list-style: none; counter-reset: h; display: grid; gap: 14px; }
+.how li { counter-increment: h; position: relative; padding-left: 34px; font-size: 16px; color: var(--soft); }
+.how li::before { content: counter(h); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--rule2); display: grid; place-items: center; font: 500 11px/1 var(--text); color: var(--ink); }
+.how li b { color: var(--ink); font-weight: 500; }
+.how li a { color: var(--clay); }
+.how-file { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--soft); }
+.how-file a { color: var(--clay); }
+
+/* the four steps */
+.steps { padding: 80px 0 20px; border-top: 1px solid var(--rule); margin-top: 60px; }
+.steps ol { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.steps li a { display: block; height: 100%; padding: 18px 18px 16px; border: 1px solid var(--rule2); border-radius: 4px; text-decoration: none; background: var(--cream); transition: border-color .2s, transform .3s var(--ease); }
+.steps li a:hover { border-color: var(--clay); transform: translateY(-2px); }
+.steps .n { font: 400 40px/1 var(--disp); color: var(--clay); }
+.steps h3 { font-size: 23px; margin: 12px 0 8px; }
+.steps p { font-size: 15px; color: var(--soft); line-height: 1.5; }
+
+/* prompt cards */
+.pc { position: relative; background: var(--cream); border: 1px solid var(--rule2); border-radius: 4px; padding: 18px 20px 18px; }
+.pc + .pc, .pc + .sk, .sk + .pc, .sk + .sk { margin-top: 16px; }
+.pc header, .sk header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 12px; }
+.pc-tag { font: 500 10px/1 var(--text); letter-spacing: .15em; text-transform: uppercase; color: var(--clay); border: 1px solid rgba(168, 68, 44, .45); padding: 6px 8px 5px; border-radius: 2px; }
+.pc-real .pc-tag { color: var(--vine); border-color: rgba(39, 63, 38, .45); }
+.pc-starter { box-shadow: inset 0 0 0 4px var(--cream), inset 0 0 0 5px rgba(35, 27, 22, .5); padding: 24px 26px 22px; }
+.pc-tool { font: 500 10.5px/1.2 var(--text); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); text-decoration: none; }
+.pc h4 { font-size: 24px; line-height: 1.12; margin-bottom: 10px; }
+.pc-text { font-size: 16.5px; line-height: 1.6; color: var(--ink); font-variant-numeric: lining-nums; }
+.pc-text p + p, .pc-text p + ul, .pc-text ul + p { margin-top: .75em; }
+.pc-text ul { margin: .5em 0 0; padding-left: 1.1em; }
+.pc-text li + li { margin-top: .3em; }
+.pc-text .sec { font: 500 11px/1.3 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--clay); margin-top: 1.4em; }
+.pc-text mark { background: var(--clay-soft); color: var(--clay); padding: 0 3px; border-radius: 2px; }
+.pc-scroll { max-height: 440px; overflow-y: auto; padding-right: 8px; }
+.pc-note { font-size: 13.5px; color: var(--mute); margin-top: 10px; }
+.copy { appearance: none; margin-top: 16px; border: 0; cursor: pointer; background: var(--ink); color: var(--cream); font: 500 14px/1 var(--text); letter-spacing: .02em; padding: 12px 18px 11px; border-radius: 2px; transition: transform .2s var(--ease), background .2s; }
+.copy:hover { background: var(--clay); transform: translateY(-1px); }
+.copy:active { transform: translateY(1px); }
+.copy.done { background: var(--vine); }
+.copy:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
+
+.watch { margin-top: 18px; padding: 4px 0 4px 18px; border-left: 2px solid var(--clay); }
+.watch b { display: block; font: 500 10.5px/1.2 var(--text); letter-spacing: .15em; text-transform: uppercase; color: var(--clay); margin-bottom: 6px; }
+.watch p { font-size: 16px; color: var(--soft); }
+.say { display: flex; flex-wrap: wrap; gap: 8px; margin: -18px 0 34px; }
+.say span { font: 400 italic 17px/1 var(--disp); color: var(--vine); background: var(--vine-soft); padding: 8px 12px 7px; border-radius: 2px; }
+.say span::before { content: "“"; } .say span::after { content: "”"; }
+
+/* table of contents */
+.toc { padding: 80px 0 30px; border-top: 1px solid var(--rule); margin-top: 60px; }
+.toc ol { list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.toc a { display: flex; align-items: baseline; gap: 14px; padding: 14px 16px; border: 1px solid var(--rule2); border-radius: 4px; text-decoration: none; transition: border-color .2s, background .2s; height: 100%; }
+.toc a:hover { border-color: var(--clay); background: var(--clay-soft); }
+.toc .n { font: 400 15px/1 var(--disp); color: var(--clay); }
+.toc .t { font: 400 20px/1.15 var(--disp); }
+.toc .s { display: block; font-size: 12.5px; color: var(--mute); margin-top: 4px; letter-spacing: .02em; }
+
+/* technique sections */
+.tq, .words, .skills, .tools { padding: 96px 0 30px; border-top: 1px solid var(--rule); margin-top: 60px; }
+.tq-head { display: flex; align-items: flex-end; gap: 24px; }
+.num { font: 400 clamp(64px, 9vw, 128px)/.78 var(--disp); letter-spacing: -.03em; color: var(--clay); }
+.tq h2, .words h2, .skills h2, .tools h2 { font-size: clamp(42px, 5.8vw, 80px); }
+.tq-head .kick { margin-bottom: 14px; }
+.def { font: 400 23px/1.45 var(--disp); color: var(--ink); max-width: 62ch; margin: 34px 0 40px; }
+.def + .say { margin-top: -22px; }
+.tq-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 30px; align-items: start; }
+.tq:target h2 { color: var(--clay); }
+
+/* skill cards */
+.sk { background: var(--cream); border: 1px solid rgba(39, 63, 38, .32); border-radius: 4px; padding: 18px 20px 16px; }
+.sk .pc-tag { color: var(--vine); border-color: rgba(39, 63, 38, .45); }
+.sk ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.sk li + li { border-top: 1px solid var(--rule); padding-top: 14px; }
+.sk-name { display: inline-block; font: 500 15px/1.25 var(--text); letter-spacing: .01em; color: var(--vine); text-decoration: none; margin-bottom: 4px; overflow-wrap: anywhere; }
+.sk-name:hover { text-decoration: underline; }
+.sk li p { font-size: 15.5px; line-height: 1.5; color: var(--soft); }
+.sk .sk-use { margin-top: 6px; color: var(--ink); }
+.sk .sk-use span { font: 500 10px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--vine); margin-right: 6px; }
+
+/* numbers */
+.facts { border: 1px solid var(--rule2); border-radius: 4px; padding: 22px 22px 18px; background: var(--cream); }
+.facts dl { margin: 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; }
+.facts dl div { border-top: 1px solid var(--rule); padding-top: 12px; }
+.facts dt { font: 500 10.5px/1.3 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.facts dd { margin: 6px 0 4px; font: 400 38px/1 var(--disp); letter-spacing: -.02em; color: var(--ink); }
+.facts small { display: block; font-size: 13.5px; color: var(--mute); line-height: 1.4; }
+.facts-note { margin-top: 16px; font-size: 13.5px; color: var(--mute); }
+
+/* words to know */
+.word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; margin-top: 30px; }
+.word { border: 1px solid var(--rule2); border-radius: 4px; padding: 16px 16px 14px; background: var(--cream); display: flex; flex-direction: column; gap: 8px; }
+.word h3 { font-size: 24px; line-height: 1.1; }
+.word p { font-size: 15px; line-height: 1.5; color: var(--soft); }
+.word .use { font-size: 14px; color: var(--ink); margin-top: auto; padding-top: 6px; border-top: 1px solid var(--rule); }
+.word .use i { font-family: var(--disp); color: var(--vine); }
+.word a { font: 500 10px/1.2 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--clay); text-decoration: none; }
+
+/* skills used */
+.sk-repo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin: 0 0 30px; }
+.sk-repo a { font: 400 24px/1.2 var(--disp); color: var(--vine); text-decoration: none; }
+.sk-repo a:hover { text-decoration: underline; }
+.sk-repo span { font: 500 11px/1.3 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.sk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.skg { border: 1px solid var(--rule2); border-radius: 4px; padding: 18px 20px 8px; background: var(--cream); }
+.skg h3 { font-size: 26px; margin-bottom: 8px; }
+.skg ul { list-style: none; margin: 0; padding: 0; }
+.skg li { padding: 12px 0; border-top: 1px solid var(--rule); }
+.skg li .sk-name { margin: 0; }
+.skg li span { display: block; font-size: 14.5px; line-height: 1.45; color: var(--soft); }
+
+/* tools */
+.tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
+.tool { border: 1px solid var(--rule2); border-radius: 4px; padding: 18px 20px; background: var(--cream); }
+.tool h3 { font-size: 25px; margin-bottom: 8px; }
+.tool p { font-size: 15.5px; color: var(--soft); line-height: 1.5; }
+.tool p + p { margin-top: 8px; }
+.tool a { color: var(--clay); }
+
+/* footer */
+.end { padding-top: 96px; padding-bottom: 80px; border-top: 1px solid var(--rule); margin-top: 60px; }
+.end-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; margin-top: 44px; }
+.end h2 { font-size: clamp(42px, 5.6vw, 78px); margin-bottom: 18px; }
+.end-grid > div > p { font-size: 19px; color: var(--soft); max-width: 46ch; }
+.end-notes { display: grid; gap: 12px; align-content: start; font-size: 15px; color: var(--mute); }
+.end-notes a { color: var(--soft); }
+
+@media (max-width: 980px) {
+  .tq-grid, .start-grid, .end-grid, .sk-grid { grid-template-columns: 1fr; }
+  .steps ol { grid-template-columns: 1fr 1fr; }
+  .tool-grid { grid-template-columns: 1fr; }
+  .bar-kick { display: none; }
+}
+@media (max-width: 620px) {
+  :root { --pad: 18px; }
+  body { font-size: 16px; padding-top: 54px; }
+  html { scroll-padding-top: 64px; }
+  .bar { height: 54px; gap: 12px; }
+  .mark { font-size: 20px; }
+  .bar-links { gap: 14px; font-size: 13.5px; }
+  .bar-links a:nth-child(n+2):not(:last-child) { display: none; }
+  .hero { padding: 50px 0 28px; }
+  h1 { font-size: 44px; }
+  .lede { font-size: 17.5px; }
+  .stats { gap: 12px 26px; }
+  .stats b { font-size: 36px; }
+  .start, .steps { padding-top: 60px; }
+  .steps ol { grid-template-columns: 1fr; }
+  .tq, .words, .skills, .tools { padding-top: 60px; margin-top: 40px; }
+  .tq-head { gap: 14px; }
+  .num { font-size: 58px; }
+  .tq h2, .words h2, .skills h2, .tools h2 { font-size: 38px; }
+  .def { font-size: 19px; margin: 22px 0 28px; }
+  .say { margin: -12px 0 26px; }
+  .say span { font-size: 15.5px; }
+  .pc { padding: 16px 15px; }
+  .pc-starter { padding: 20px 18px 18px; }
+  .pc-text { font-size: 15.5px; }
+  .sk, .skg { padding: 16px 15px 12px; }
+  .toc { padding-top: 56px; }
+  .toc ol { grid-template-columns: 1fr; gap: 8px; }
+  .toc a { padding: 12px; }
+  .toc .t { font-size: 18px; }
+  .facts { padding: 16px 15px 14px; }
+  .facts dd { font-size: 29px; }
+  .facts dl { gap: 14px; }
+  .pair { grid-template-columns: 1fr; gap: 16px; }
+  .clip figcaption { font-size: 14px; }
+  .end { padding-top: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="bar" aria-label="Sheet">
+    <a class="mark" href="#top" aria-label="Clos Ardelle detail sheet, top">Clos <i>Ardelle</i></a>
+    <span class="bar-kick">Free detail sheet · from my video</span>
+    <span class="bar-links"><a href="#starter">Starter prompt</a><a href="#techniques">Techniques</a><a href="#words">Words</a><a href="#skills">Skills</a><a href="../">Open the page ↗</a></span>
+  </nav>
+  <div class="hero" id="top">
+    <p class="kick">How I built a winery page that is 100% code</p>
+    <h1>Every technique on Clos Ardelle, <em>and the words</em> to ask for it<span class="dot">.</span></h1>
+    <p class="lede">The bottle in the hero has a little drawing on its label, and that drawing is the whole 3D world you scroll into. There isn’t one photo, texture or 3D model file in it. Here’s my starter prompt, then every technique from the video in the order it shows them, each with a plain definition, a clip from the page, the words to use and a prompt you can copy.</p>
+    <ul class="stats">
+      <li><b>16</b><span>techniques</span></li>
+      <li><b>30</b><span>words to know</span></li>
+      <li><b>23</b><span>prompts to copy</span></li>
+      <li><b>18</b><span>skills named</span></li>
+      <li><b>0</b><span>photos, textures or models</span></li>
+    </ul>
+  </div>
+  <figure class="clip">
+    <div class="frame"><video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="clips/coteau.jpg" aria-label="The vineyard on the hill, the house on top, all drawn by code."><source src="clips/coteau.mp4" type="video/mp4"></video>
+    <span class="live">On the page</span></div>
+    <figcaption>Le Coteau, the hill from the label. Every vine, stone and roof tile here is code, drawn when the page opens.</figcaption>
+  </figure>
+</header>
+
+<main>
+<section class="start" id="starter">
+  <div class="start-head"><p class="kick">Start here</p><h2>The starter prompt<span class="dot">.</span></h2>
+  <p class="lede small">My first message for this page, cleaned up, plus the trick behind the transition. Swap the words in brackets for your own product and the flat thing that belongs to it, then paste it into Claude Code or Codex in an empty folder. It stops after each step so you can look. It gets you a first version, not this page.</p></div>
+  <div class="start-grid">
+    <article class="pc pc-starter">
+      <header><span class="pc-tag">Starter prompt</span><span class="pc-tool">Claude Code or Codex</span></header>
+      <h4>A flat thing that is secretly a 3D world</h4>
+      <div class="pc-text pc-scroll"><!--starter:start--><p>I want a landing page for <mark>[a fictional winery called Clos Ardelle]</mark>. The hero is <mark>[a premium bottle of wine]</mark> in a calm studio. On <mark>[the label]</mark> there's a small hand drawing of <mark>[the vineyard on the hill, with the house on top]</mark>, a little abstract, like a pen sketch. As I scroll toward <mark>[the label]</mark> it opens up and I enter that drawing, and the drawing turns into the real 3D place. Then the page tells the story of <mark>[the estate, how the wine is made, and how to visit or buy]</mark>, chapter by chapter, all in the same 3D world.</p><p>Build it with plain HTML, CSS and JavaScript, three.js from a CDN, no build step, served by a small local server. Lenis for smooth scrolling, GSAP for the text. Everything in the scene is made in code: no photos, no downloaded textures, no 3D model files.</p><p class="sec">THE TRICK, READ THIS FIRST</p><p>The drawing on <mark>[the label]</mark> is not an image. It is a live render of the 3D world.</p><ul><li>Build the world first. Put one camera in it (call it C0) at the spot the drawing is seen from, and keep that camera as plain numbers.</li><li>Render the world from C0 into a texture with colour and depth (render to texture, WebGLRenderTarget with a DepthTexture).</li><li>Run that render through an ink outline shader: a line where the depth jumps (the edge of something in front of something else), a lighter line on creases and corners, and hatching (small parallel pen strokes) where the colour render is dark, cross-hatching where it is darker. Paper colour underneath.</li><li>Print that drawing on <mark>[the label]</mark>. If the object is round, map the drawing with sin(angle) across the label so it looks flat when seen straight on, not stretched at the edges.</li><li>When I scroll into the drawing, run the same shader full screen on the live world from the same camera, so the drawing and the world are the same picture and the swap can't be seen. Give the world camera an off-centre frustum so the full-screen render lines up exactly with the drawing's rectangle on screen, then ease it back to a normal lens as the camera starts to move.</li><li>The paper on <mark>[the label]</mark> and the paper of the full-screen drawing must come out as exactly the same colour, so take the lighting off <mark>[the label]</mark> as I get close.</li></ul><p>Build the world first and draw it second. If the world and the drawing are made separately, they will never line up.</p><p class="sec">WORK IN STEPS AND STOP AFTER EACH ONE TO SHOW ME</p><p class="sec">STEP 1. THE WORLD, ROUGH</p><p>Build <mark>[the place]</mark> in 3D in simple shapes: the ground, the main building, rows or paths, a few trees, a sky with a sun. Pick C0 so the view would make a nice small drawing. Make a small script that renders any camera position in headless Chrome and saves a still (close Chrome on every way out). Show me three or four stills, including C0.</p><p class="sec">STEP 2. THE DRAWING</p><p>Render from C0 to a texture and build the ink shader described above. Show me the drawing next to the colour render it came from, and a close-up so I can see the hatching. The lines should look hand drawn, a little heavier up close and lighter far away.</p><p class="sec">STEP 3. THE OBJECT</p><p>Build <mark>[the bottle]</mark> in the hero: a calm studio, soft light from one side, the object sharp and believable, the drawing printed on <mark>[the label]</mark> with a little type around it like a real <mark>[label]</mark>. A headline and one or two buttons on the side. Show me the hero on desktop and on a phone.</p><p class="sec">STEP 4. THE WAY IN</p><p>Tie the transition to the scroll so I can stop anywhere and scroll back without a jump. The camera pushes toward <mark>[the label]</mark> until the drawing fills the screen. The full-screen drawing takes over on the same picture. Then the drawing turns into the real world, starting with what is closest to the camera and spreading out from there, and the pen lines fade last. Show me a short clip, forward and back.</p><p class="sec">STEP 5. THE PAGE</p><p>Keep one persistent 3D world for the whole page. Make <mark>[three to five]</mark> chapters, each with its own camera spot and its own light (time of day works well as a chapter device, from morning to night). The scroll moves the camera between them and blends the light. One short line of copy per chapter, an elegant serif for the headlines, and a real call to action at the end (<mark>[book a visit]</mark> or <mark>[buy]</mark>). Show me every chapter as a still, then a clip of the whole scroll.</p><p class="sec">AT EVERY STEP</p><p>Check your own work in stills before telling me it's done. Keep a copy of each step in its own folder (versions/step-1 and so on) so I can compare. Keep it running at 60 frames a second on a laptop and tell me the frame rate.</p><!--starter:end--></div>
+      <button class="copy" type="button">Copy prompt</button>
+    </article>
+    <aside class="how">
+      <h3>How I ran it</h3>
+      <ol>
+        <li><b>The idea, 23 November.</b> I gave it to Claude Code with Opus 5.5 in a few sentences. A bottle, a drawing on the label, scroll into it and land in the vineyard. Version 1 came back the same day, and I gave it a 2 out of 10.</li>
+        <li><b>Options, 2 to 10 December.</b> Every time a part felt off I asked for three versions of it: the hero, the loader, the underground, the moment the drawing turns real.</li>
+        <li><b>Code instead of photos, from 10 December.</b> GPT-6.3 Astra in Codex took over. The hill first, then the house, the cellar, the terrace, the horizon and the interface.</li>
+        <li><b>Skills on every element.</b> Before each round it read <a href="#skills">Meng To’s skills library</a> and picked the skill for each part of the scene.</li>
+        <li><b>Performance, 16 December.</b> Same look, a much smaller page.</li>
+      </ol>
+      <p class="how-file">Also as a file you can save: <a href="../starter-prompt.md">starter-prompt.md</a>, with a table of flat things to try (a ticket, an album cover, a postcard).</p>
+    </aside>
+  </div>
+</section>
+
+<section class="steps" id="steps">
+  <div class="steps-head"><p class="kick">The process</p><h2>Four steps, the whole video<span class="dot">.</span></h2></div>
+  <ol>
+    <li><a href="#label-trick"><span class="n">1</span><h3>A first version</h3><p>Get the concept on screen, even if it’s basic. Mine was a 2 out of 10, and that was fine.</p></a></li>
+    <li><a href="#three-options"><span class="n">2</span><h3>Three options</h3><p>When a section feels off, ask for three really different versions and pick, or combine two.</p></a></li>
+    <li><a href="#procedural-textures"><span class="n">3</span><h3>Real, in code</h3><p>Procedural textures instead of photos, a skill for each element, and time to polish.</p></a></li>
+    <li><a href="#score"><span class="n">4</span><h3>Score it out of 10</h3><p>Ask the model to rate itself, then fix the things it named. Then look for yourself.</p></a></li>
+  </ol>
+</section>
+
+<nav class="toc" id="techniques" aria-label="Techniques">
+  <div class="toc-head"><p class="kick">The techniques</p><h2>In the order the video shows them<span class="dot">.</span></h2></div>
+  <ol>
+    <li><a href="#label-trick"><span class="n">01</span><span class="t">The label trick<span class="s">render to texture, ink outline shader, hatching</span></span></a></li>
+    <li><a href="#three-options"><span class="n">02</span><span class="t">Three options<span class="s">and how to combine two</span></span></a></li>
+    <li><a href="#ink-dispersal"><span class="n">03</span><span class="t">The drawing turns real<span class="s">watercolor wash, ink dispersal, pointillism</span></span></a></li>
+    <li><a href="#procedural-textures"><span class="n">04</span><span class="t">Textures in code<span class="s">procedural texture, roughness, normal map</span></span></a></li>
+    <li><a href="#skills-library"><span class="n">05</span><span class="t">Use the skills library<span class="s">the message that does it</span></span></a></li>
+    <li><a href="#vineyard"><span class="n">06</span><span class="t">The vineyard<span class="s">instancing, random variation, wind sway</span></span></a></li>
+    <li><a href="#house"><span class="n">07</span><span class="t">The house<span class="s">ask before it changes anything</span></span></a></li>
+    <li><a href="#cellar"><span class="n">08</span><span class="t">The cellar<span class="s">volumetric light, light shafts, dust motes</span></span></a></li>
+    <li><a href="#polish-by-time"><span class="n">09</span><span class="t">Polish by time<span class="s">90 minutes a section, overnight runs</span></span></a></li>
+    <li><a href="#score"><span class="n">10</span><span class="t">Score yourself out of 10<span class="s">the two messages, word for word</span></span></a></li>
+    <li><a href="#lived-in"><span class="n">11</span><span class="t">The detail pass<span class="s">lived-in details</span></span></a></li>
+    <li><a href="#horizon"><span class="n">12</span><span class="t">The horizon<span class="s">silhouette, atmospheric haze</span></span></a></li>
+    <li><a href="#interface"><span class="n">13</span><span class="t">The interface<span class="s">type pairing, color palette, button styles</span></span></a></li>
+    <li><a href="#hero"><span class="n">14</span><span class="t">The hero<span class="s">light shafts, mouse parallax, soft shadows, idle motion</span></span></a></li>
+    <li><a href="#word-reveal"><span class="n">15</span><span class="t">Staggered word reveal<span class="s">one headline style everywhere</span></span></a></li>
+    <li><a href="#performance"><span class="n">16</span><span class="t">Performance<span class="s">frame rate, draw calls, payload size</span></span></a></li>
+  </ol>
+</nav>
+
+<!-- 01 -->
+<section class="tq" id="label-trick">
+  <div class="tq-head"><span class="num">01</span><div><p class="kick">The drawing on the bottle</p><h2>The label trick<span class="dot">.</span></h2></div></div>
+  <p class="def">The drawing on the label isn’t a picture. The page builds the vineyard in 3D first, puts a camera in one spot and takes a snapshot of it. That snapshot goes through a shader, which is a small program that decides the color of every pixel. This one draws a line wherever there’s an edge and hatching wherever there’s a shadow, so it looks drawn by hand. The drawing is printed on the label, and when you scroll, the real camera flies to that exact same spot. The drawing and the world line up, so you never see the swap.</p>
+  <div class="say"><span>render to texture</span><span>ink outline shader</span><span>hatching</span></div>
+  <div class="tq-grid">
+    <div class="tq-media"><figure class="clip">
+      <div class="frame"><video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="clips/label.jpg" aria-label="The camera pushes toward the bottle until the label's drawing fills the screen."><source src="clips/label.mp4" type="video/mp4"></video>
+      <span class="live">On the page</span></div>
+      <figcaption>Scrolling toward the label. The little drawing on it is a live render of the same hill you are about to land on.</figcaption>
+    </figure></div>
+    <div class="tq-prompts">
+      <article class="pc">
+        <header><span class="pc-tag">Prompt to copy</span><span class="pc-tool">Claude Code or Codex</span></header>
+        <h4>Build the world first, draw it second</h4>
+        <div class="pc-text"><p>Build the scene in 3D first. Put a camera at the spot the drawing is seen from and render the world from it into a texture, with color and depth (render to texture).</p><p>Run that render through an ink outline shader: a line where the depth jumps, a lighter line on creases and corners, hatching for the shadows and cross-hatching where it’s darker, on paper.</p><p>Print the drawing on <mark>[the label of my bottle]</mark>. When I scroll into it, render the live world through the same shader from the same camera, and give the camera an off-centre frustum so the full-screen drawing sits exactly on the label’s drawing. Then let the drawing turn into the real world. The paper color on the label and on screen has to be exactly the same.</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <aside class="watch"><b>What to watch for</b><p>If the world and the drawing are made separately, they never line up, and you see the cut. And check the paper. For a while the drawing on screen came out greyer than the paper on the label, because the color grade of the 3D world was squeezing it, and that alone gave the cut away. The drawing needed its own exposure.</p></aside>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="tq" id="three-options">
+  <div class="tq-head"><span class="num">02</span><div><p class="kick">Step 2, any section that feels off</p><h2>Three options<span class="dot">.</span></h2></div></div>
+  <p class="def">This is probably the most useful thing in the whole video. When a section feels off I don’t try to describe the perfect version, because most of the time I don’t know what it is yet. I ask for three options that are really different, all built in code, and I switch between them in the browser. Then I pick one, ask for three more, or combine two.</p>
+  <div class="tq-grid">
+    <div class="tq-media">
+      <figure class="clip tall">
+        <div class="frame"><img src="stills/loaders.jpg" alt="Three loading screens frame by frame: a drawn glass filling with wine on cream paper, a glass lit from behind in the dark, and a glass seen from straight above." loading="lazy" width="1440" height="1543">
+        <span class="live">From the build</span></div>
+        <figcaption>I asked for a glass of wine that fills up as the page loads. It gave me one as a drawing, one lit from behind in the dark and one looking down into the glass from above. I would have described one of those at most. I picked the dark one.</figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="frame"><video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="clips/soil.jpg" aria-label="A soil pit opens under the vines and the camera follows one root down through red clay into limestone."><source src="clips/soil.mp4" type="video/mp4"></video>
+        <span class="live">On the page</span></div>
+        <figcaption>For the underground I liked option two, a real pit, and the idea behind option three, following one root down. So I told it to combine both. Now you climb into the pit and follow the root six metres down to the water.</figcaption>
+      </figure>
+    </div>
+    <div class="tq-prompts">
+      <article class="pc">
+        <header><span class="pc-tag">Prompt to copy</span><span class="pc-tool">Any section</span></header>
+        <h4>Give me three ways this could work</h4>
+        <div class="pc-text"><p><mark>[The hero section]</mark> feels off and I don’t know what it should be yet. Build three options that are really different from each other, not three versions of the same idea. All in code, working, with the rest of the page as it is.</p><p>Put them behind a switch in the URL (?option=a, b and c) so I can flip between them in the browser. Give each one a score out of 10 with one line on why. Don’t pick for me.</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <article class="pc">
+        <header><span class="pc-tag">The one-liner</span><span class="pc-tool">Combine two</span></header>
+        <h4>Take the best of two</h4>
+        <div class="pc-text"><p>I like option <mark>[2]</mark> for <mark>[the real pit you can climb into]</mark>, but I like the idea behind option <mark>[3]</mark>, <mark>[following one root down]</mark>. Combine both: keep 2 and bring 3’s idea into it.</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <aside class="watch"><b>What to watch for</b><p>“Make it better” gets you the same idea, a bit shinier. “Give me three ways this could work” gets you ideas you didn’t have. If you don’t like any of them, ask for three more. It costs you nothing.</p></aside>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="tq" id="ink-dispersal">
+  <div class="tq-head"><span class="num">03</span><div><p class="kick">From the drawing to the real hill</p><h2>The drawing turns real<span class="dot">.</span></h2></div></div>
+  <p class="def">This used to be a straight line wiping across the screen. I asked for three options and got a watercolor wash that blooms in, ink blowing away in the wind, and little dots of paint. I picked the ink. Where the hill turns real, the pen lines lift off as tiny flecks, about 110,000 of them, carried up and to the right on a slow curl of wind. It’s one of my favorite moments on the page.</p>
+  <div class="say"><span>watercolor wash</span><span>ink dispersal</span><span>pointillism</span></div>
+  <div class="tq-grid">
+    <div class="tq-media">
+      <figure class="clip">
+        <div class="frame"><video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="clips/scan.jpg" aria-label="The pen drawing of the vineyard lifts off as flecks of ink and the real 3D vineyard appears under it."><source src="clips/scan.mp4" type="video/mp4"></video>
+        <span class="live">On the page</span></div>
+        <figcaption>Ink dispersal, the option I picked. It starts close to the camera and spreads in patches, never in a line.</figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="frame"><img src="stills/v1-scan.jpg" alt="Version 1: the pen drawing of the vineyard with dark blotches of color soaking through." loading="lazy" width="960" height="600">
+        <span class="live">Version 1</span></div>
+        <figcaption>Version 1, 23 November. The idea was already there, the drawing and the world were the same picture, but the color soaked in as blotches.</figcaption>
+      </figure>
+    </div>
+    <div class="tq-prompts">
+      <article class="pc">
+        <header><span class="pc-tag">Prompt to copy</span><span class="pc-tool">Claude Code or Codex</span></header>
+        <h4>No straight line</h4>
+        <div class="pc-text"><p>Right now the drawing turns into the 3D world with a straight line wiping across the screen. Give me three options that feel artistic, with no straight edge:</p><ul><li>a watercolor wash that blooms in, with a darker edge where it’s wet</li><li>ink dispersal, where the pen lines lift off as particles on the wind</li><li>pointillism, where the lines break into dots that take the real color and grow until they merge</li></ul><p>Give every pixel its own arrival time, from its depth mixed with noise, so it starts near the camera and spreads in patches. Tie it to the scroll so I can play it back and forth.</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <aside class="watch"><b>What to watch for</b><p>The first try still read as a line, because the noise was on the ground, and on a hill seen from below anything on the ground stretches into flat bands. Putting the patches on the screen, like on the paper, made them round.</p></aside>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="tq" id="procedural-textures">
+  <div class="tq-head"><span class="num">04</span><div><p class="kick">Step 3, stone, soil, wood and bark</p><h2>Textures in code<span class="dot">.</span></h2></div></div>
+  <p class="def">Instead of loading a picture of stone, you write the rules for stone: how big the blocks are, how the color drifts, where the dirt collects. The computer paints it when the page opens. The version I made with Opus 5.5 got its stone, wood and dirt from Poly Haven, a free library of photo-scanned textures, and they looked good on walls and the ground. But they were heavy, about 56 MB of texture files, and on the vines they didn’t work at all. Astra replaced every one of them with code, which is how the page’s own files ended up under one megabyte.</p>
+  <div class="say"><span>procedural texture</span><span>roughness</span><span>normal map</span></div>
+  <div class="tq-grid">
+    <div class="tq-media">
+      <div class="pair">
+        <figure class="clip"><div class="frame"><img src="stills/v1-coteau.jpg" alt="Version 1 of the hill: flat green rows and a plain house." loading="lazy" width="960" height="600"></div><figcaption><b>Version 1</b>23 November</figcaption></figure>
+        <figure class="clip"><div class="frame"><img src="stills/today-coteau.jpg" alt="The hill today: textured soil, vines and a stone house, all made in code." loading="lazy" width="1280" height="800"></div><figcaption><b>Today</b>All code, no image files</figcaption></figure>
+      </div>
+    </div>
+    <div class="tq-prompts">
+      <article class="pc">
+        <header><span class="pc-tag">Prompt to copy</span><span class="pc-tool">Claude Code or Codex</span></header>
+        <h4>Replace the photos with code</h4>
+        <div class="pc-text"><p>Replace every photo texture on <mark>[the hill]</mark> with procedural textures made in code: the soil, the stone walls, the bark, the posts. Each one with color, roughness and a normal map, so it catches the light like the real thing. No image files.</p><p>Keep the camera, the copy and the layout exactly as they are, and show me the same views before and after.</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <aside class="watch"><b>What to watch for</b><p>Roughness is how shiny or matte each spot is. A normal map is the small bumps that make a surface catch the light. Without those two, code textures look like colored plastic. And start with what looks worst. For me that was the vines.</p></aside>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="tq" id="skills-library">
+  <div class="tq-head"><span class="num">05</span><div><p class="kick">The resource I teased at the start</p><h2>Use the skills library<span class="dot">.</span></h2></div></div>
+  <p class="def">A free library of skills on GitHub from Meng To, with over 300 of them now. A skill is basically a recipe: steps that someone already tested, refined and polished for one kind of thing, like wood, cloth, sky or sun rays. You don’t need to read them or understand every one. You give the repo to your AI, let it look through what’s there, and tell it to use the proper skill for each element of your scene.</p>
+  <div class="tq-grid">
+    <div class="tq-media"><div class="facts">
+      <p class="kick">The library, the day I wrote this</p>
+      <dl>
+        <div><dt>Skills in the repo</dt><dd>301</dd><small>MengTo/Skills, commit d78598e, 17 December</small></div>
+        <div><dt>Used on this page</dt><dd>18</dd><small>Named in the video, listed by part <a href="#skills">below</a></small></div>
+        <div><dt>Folders I used most</dt><dd>3d, web-design</dd><small>Plus game-development, workflow and codex</small></div>
+        <div><dt>New ones</dt><dd>Every few days</dd><small>So ask it to pull the latest each time</small></div>
+      </dl>
+    </div></div>
+    <div class="tq-prompts">
+      <article class="pc">
+        <header><span class="pc-tag">Prompt to copy</span><span class="pc-tool">Claude Code or Codex</span></header>
+        <h4>Give it the repo and let it pick</h4>
+        <div class="pc-text"><p>Here’s a free library of skills: https://github.com/MengTo/Skills. Pull the latest version, read the list of every skill and its description, and look at what’s new.</p><p>Then list the elements of my 3D scene that need polish (for example the vines, the soil, the house, the wood, the light, the sky) and pick the proper skill for each one. Show me the plan as a short table: element, skill, what it will change. Read each skill you picked in full before you touch the code, then use them. At the end, tell me which skills you used.</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <article class="pc pc-real">
+        <header><span class="pc-tag">What I say now</span><span class="pc-tool">After the first time</span></header>
+        <h4>The short version</h4>
+        <div class="pc-text"><p>Let’s give <mark>[the house]</mark> another round of polishing following the skills rule.</p></div>
+        <p class="pc-note">Once your AI has the steps above written down in its instructions file (CLAUDE.md or AGENTS.md), this one line is enough.</p>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <aside class="watch"><b>What to watch for</b><p>Someone does the work once and turns it into a skill, so next time you don’t have to prompt it all over again. Ask it to show you the table first. If it picks a water skill for your stone wall, you’ll see it before it costs you an hour.</p></aside>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="tq" id="vineyard">
+  <div class="tq-head"><span class="num">06</span><div><p class="kick">Every row a little different</p><h2>The vineyard<span class="dot">.</span></h2></div></div>
+  <p class="def">The fastest way to make 3D look fake is to copy and paste the same plant five hundred times. Instancing is how the computer draws hundreds of vines at once without slowing down. Random variation gives each one its own lean, leaves, grapes and dirt around it, from a seed number, so no two rows match. Wind sway moves all of them a little, together, like one breeze. On the vineyard, the most important thing I asked was to make every row a little bit different.</p>
+  <div class="say"><span>instancing</span><span>random variation</span><span>wind sway</span></div>
+  <div class="tq-grid">
+    <div class="tq-media">
+      <figure class="clip">
+        <div class="frame"><video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="clips/rows.jpg" aria-label="The camera climbs between the vine rows toward the house, each vine a little different, the leaves moving in the wind."><source src="clips/rows.mp4" type="video/mp4"></video>
+        <span class="live">On the page</span></div>
+        <figcaption>Up the rows to the house. Look down one row: no two vines match.</figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="frame"><img src="stills/v1-rows.jpg" alt="Version 1: vine rows that read like green hedges." loading="lazy" width="640" height="400">
+        <span class="live">Version 1</span></div>
+        <figcaption>Version 1. The rows read like hedges, one long green shape copied down the hill.</figcaption>
+      </figure>
+    </div>
+    <div class="tq-prompts">
+      <article class="pc pc-real">
+        <header><span class="pc-tag">My real message, 11 December</span><span class="pc-tool">Codex</span></header>
+        <h4>The vineyard prompt</h4>
+        <div class="pc-text"><p>Work on the procedural version of the vineyard only. Focus on that. Make sure to use every skill available. Make sure it doesn’t feel like a duplicate of the previous one. Make each row a little bit different. Add detailed texture on the grapes, the leaves, the soil, the branch. Try to aim for a good score, at least eight out of ten. Make sure it has some movement from the wind.</p></div>
+        <p class="pc-note">Cleaned up from my dictation. I left out the part about the soil pit.</p>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <article class="pc">
+        <header><span class="pc-tag">Prompt to copy</span><span class="pc-tool">With the words</span></header>
+        <h4>The same, with the words</h4>
+        <div class="pc-text"><p>Rebuild <mark>[the vineyard]</mark> with instancing and random variation: every vine gets its own size, lean, leaves and grapes from a seed number, so no two rows match. Add detail on the grapes, the leaves, the soil and the branches, with procedural textures, no image files. Add wind sway, one shared breeze for everything. Aim for at least 8 out of 10 and show me the same views before and after.</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <article class="sk">
+        <header><span class="pc-tag">Skills behind it</span><a class="pc-tool" href="#skills">Meng To’s skills library</a></header>
+        <ul>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/web-design/threejs-landscape" target="_blank" rel="noopener">threejs-landscape ↗</a><p>A live landscape: ground colored by slope instead of photos, instanced grass with wind that costs almost nothing.</p></li>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/game-development/texture-3d-game-landscapes" target="_blank" rel="noopener">texture-3d-game-landscapes ↗</a><p>Ground that changes believably between grass, gravel and rock, with no tiles you can see repeating.</p></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="tq" id="house">
+  <div class="tq-head"><span class="num">07</span><div><p class="kick">Ask before it changes anything</p><h2>The house<span class="dot">.</span></h2></div></div>
+  <p class="def">The house came from the very first version. Before I let Astra change anything, I asked it what it would fix. It came back with three directions as pictures of the same view: pale plaster with sage shutters, limestone and oak with no shutters, and a pale apricot wash with blue shutters. I picked old limestone and oak, and it rebuilt the whole front of the house in code, same camera, same layout.</p>
+  <div class="tq-grid">
+    <div class="tq-media"><figure class="clip">
+      <div class="frame"><video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="clips/house.jpg" aria-label="The limestone house at the top of the rows, then the oak door of the harvest room."><source src="clips/house.mp4" type="video/mp4"></video>
+      <span class="live">On the page</span></div>
+      <figcaption>The front of the house in limestone and oak, then the harvest door. All of it is code.</figcaption>
+    </figure></div>
+    <div class="tq-prompts">
+      <article class="pc pc-real">
+        <header><span class="pc-tag">My real message, 12 December</span><span class="pc-tool">Codex</span></header>
+        <h4>Analyze it first</h4>
+        <div class="pc-text"><p>The house was made in the first iteration. I want you to analyze it and see what you suggest to enhance it, because I want a better house that looks more vintage, more like an old vineyard style but premium at the same time. A nice choice of color, of stone, the exterior texture, the roof, everything. Just let me know the current state and how we can enhance it for the next phase.</p></div>
+        <p class="pc-note">Cleaned up from my dictation. The next message asked for three directions as pictures, then I picked one.</p>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <article class="sk">
+        <header><span class="pc-tag">Skills behind it</span><a class="pc-tool" href="#skills">Meng To’s skills library</a></header>
+        <ul>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/3d/3d-modular-buildings" target="_blank" rel="noopener">3d-modular-buildings ↗</a><p>Buildings at human scale that hold up from far away and when you walk up to the door.</p></li>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/3d/3d-wood-material" target="_blank" rel="noopener">3d-wood-material ↗</a><p>Wood made in code: growth rings, pores, tool marks and an oil or wax finish that follows the shape. Here, the oak.</p></li>
+        </ul>
+      </article>
+      <aside class="watch"><b>What to watch for</b><p>Asking first is cheap. A rebuild in the wrong direction costs you an evening. And ask for the directions as pictures of your own view, not descriptions.</p></aside>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="tq" id="cellar">
+  <div class="tq-head"><span class="num">08</span><div><p class="kick">From an orange tunnel to one beam of light</p><h2>The cellar<span class="dot">.</span></h2></div></div>
+  <p class="def">My favorite before and after. In version 1 the cellar was basically an orange tunnel of barrels. Now it’s a stone room with one window and a beam of light with dust floating in it. Volumetric light is light you can see in the air. Light shafts are those beams. Dust motes are the specks drifting through them. Turn that light off and it looks like a video game again.</p>
+  <div class="say"><span>volumetric light</span><span>light shafts</span><span>dust motes</span></div>
+  <div class="tq-grid">
+    <div class="tq-media">
+      <figure class="clip">
+        <div class="frame"><video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="clips/cellar.jpg" aria-label="Down into the vaulted stone cellar, a beam of sun through a small window falling over the barrels."><source src="clips/cellar.mp4" type="video/mp4"></video>
+        <span class="live">On the page</span></div>
+        <figcaption>The cellar today. One window, one beam, dust in the beam and nowhere else.</figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="frame"><img src="stills/v1-cellar.jpg" alt="Version 1: an orange vaulted tunnel lined with identical barrels." loading="lazy" width="640" height="400">
+        <span class="live">Version 1</span></div>
+        <figcaption>Version 1. The orange tunnel.</figcaption>
+      </figure>
+    </div>
+    <div class="tq-prompts">
+      <article class="pc">
+        <header><span class="pc-tag">Prompt to copy</span><span class="pc-tool">Claude Code or Codex</span></header>
+        <h4>Polish the light first</h4>
+        <div class="pc-text"><p>Polish the light in <mark>[the wine cellar]</mark>. One small window, one beam of sun coming through it as volumetric light (light shafts), with dust motes drifting slowly in the beam and nowhere else. Keep the rest of the room dim so the beam reads. Keep the barrels and the layout. Show me the same view with the light off and on.</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <article class="sk">
+        <header><span class="pc-tag">Skills behind it</span><a class="pc-tool" href="#skills">Meng To’s skills library</a></header>
+        <ul>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/game-development/build-ultra-realistic-game-interiors" target="_blank" rel="noopener">build-ultra-realistic-game-interiors ↗</a><p>Rooms that stay photoreal while the camera moves: the light, the materials, the wear.</p></li>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/3d/3d-wood-material" target="_blank" rel="noopener">3d-wood-material ↗</a><p>The same wood skill as the house. Here, the barrels.</p></li>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/3d/3d-sky-rays" target="_blank" rel="noopener">3d-sky-rays ↗</a><p>Sun shafts through a window, trees or a roof. Here, the beam.</p></li>
+        </ul>
+      </article>
+      <aside class="watch"><b>What to watch for</b><p>If you only polish one thing in a scene, polish the light. And keep the dust in the beam. Dust all over the room just looks like noise.</p></aside>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="tq" id="polish-by-time">
+  <div class="tq-head"><span class="num">09</span><div><p class="kick">Tell it how long to work</p><h2>Polish by time<span class="dot">.</span></h2></div></div>
+  <p class="def">Tell your AI to polish the wine cellar and it understands what you want, but not how far to go or how long to work. By default Codex works fast, and after about 10 to 15 minutes it calls it done. That’s not a limit, it just stopped. Tell it to work for 30 minutes or for 3 hours, and it keeps iterating, judging itself and looping until the time is up. Every section of my scenes gets at least 90 minutes.</p>
+  <div class="tq-grid">
+    <div class="tq-media"><div class="facts">
+      <p class="kick">How I run it</p>
+      <dl>
+        <div><dt>Per section</dt><dd>90 min</dd><small>The minimum, before I even look</small></div>
+        <div><dt>Default run</dt><dd>10 to 15 min</dd><small>When you don’t say how long</small></div>
+        <div><dt>When</dt><dd>Overnight</dd><small>Scene by scene, while I sleep or I’m away</small></div>
+        <div><dt>In the morning</dt><dd>Review</dd><small>Sometimes one night is enough. Sometimes a few more hours</small></div>
+      </dl>
+    </div></div>
+    <div class="tq-prompts">
+      <article class="pc">
+        <header><span class="pc-tag">Prompt to copy</span><span class="pc-tool">One section</span></header>
+        <h4>90 minutes on one section</h4>
+        <div class="pc-text"><p>Polish <mark>[the wine cellar]</mark> for at least 90 minutes. Don’t stop when it looks done. Work in rounds: change something, render the same views, judge them against <mark>[a real stone cellar]</mark>, find the next weakest thing and fix it. Keep a short log with the time of each round.</p><p>Keep the camera, the layout and the copy as they are. When the 90 minutes are up, show me the before and after and the log.</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <article class="pc">
+        <header><span class="pc-tag">Prompt to copy</span><span class="pc-tool">Overnight</span></header>
+        <h4>While I sleep</h4>
+        <div class="pc-text"><p>I’m going to sleep, so don’t wait for my approval. Work through these scenes one after the other: <mark>[the cellar, then the terrace, then the horizon]</mark>, 90 minutes each. Save a copy of each scene before you start it. In the morning I want a list of every scene with its before and after and a link to open it.</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <aside class="watch"><b>What to watch for</b><p>If you’re a beginner you think the AI already worked on it, so there’s no way to push it further. That’s the mistake. The longer it works on its own work, the better it gets. Then it’s small refinements until you’re happy with that section.</p></aside>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="tq" id="score">
+  <div class="tq-head"><span class="num">10</span><div><p class="kick">Step 4, from good to premium</p><h2>Score yourself out of 10<span class="dot">.</span></h2></div></div>
+  <p class="def">Once the scene looks real you get a new problem: it’s pretty good, and pretty good is really hard to prompt. So I make the model give itself a score out of 10. It comes back with a score and usually four or five things holding it back, and those things are now your next prompt. I ran it on the house, then the inside of the house, the cellar and the terrace, one scene at a time.</p>
+  <div class="tq-grid">
+    <div class="tq-media"><figure class="clip">
+      <div class="frame"><video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="clips/portrait.jpg" aria-label="Inside the house: a pencil portrait of the founder on the wall, the sun falling across the room."><source src="clips/portrait.mp4" type="video/mp4"></video>
+      <span class="live">On the page</span></div>
+      <figcaption>Inside the house, after its rounds of “rate yourself, then fix what you named.”</figcaption>
+    </figure></div>
+    <div class="tq-prompts">
+      <article class="pc pc-real">
+        <header><span class="pc-tag">My real message, 12 December</span><span class="pc-tool">First</span></header>
+        <h4>The rating question</h4>
+        <div class="pc-text"><p>Okay, this is pretty good. How would you rate yourself on this first version of the rebuild house?</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <article class="pc pc-real">
+        <header><span class="pc-tag">My real message, 12 December</span><span class="pc-tool">Then</span></header>
+        <h4>Work on those five things</h4>
+        <div class="pc-text"><p>Okay, let’s give the house another round of polishing following the skills rule. Keep the same design direction, work on those five things you mentioned and let’s see how close we can get to a 9 out of 10, fully procedural at 60 fps.</p></div>
+        <p class="pc-note">Word for word. For the inside of the house it was “those four things”.</p>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <article class="sk">
+        <header><span class="pc-tag">Skill behind it</span><a class="pc-tool" href="#skills">Meng To’s skills library</a></header>
+        <ul>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/workflow/workflow-score-to-target" target="_blank" rel="noopener">workflow-score-to-target ↗</a><p>The whole loop as a skill: score against a clear list, then improve round by round until every item reaches the score you named.</p></li>
+        </ul>
+      </article>
+      <aside class="watch"><b>What to watch for</b><p>It’s a bit generous with itself. On this page one round scored itself 7.1, and a blind score of the same stills from another model came back a 6. So you still have to look.</p></aside>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="tq" id="lived-in">
+  <div class="tq-head"><span class="num">11</span><div><p class="kick">The full wine glasses</p><h2>The detail pass<span class="dot">.</span></h2></div></div>
+  <p class="def">When I got to the dinner table everything was beautiful, and something still felt weird. All the guests had left, but every single glass was still full. So I told it, and now there’s one last sip at the bottom of each glass, each at its own height, and it feels like people were sitting there ten minutes ago. That’s usually what premium is: a small detail that proves somebody actually looked.</p>
+  <div class="say"><span>lived-in details</span></div>
+  <div class="tq-grid">
+    <div class="tq-media"><figure class="clip">
+      <div class="frame"><video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="clips/terrace.jpg" aria-label="A slow drift along the long table on the terrace at sunset, glasses with a last sip of wine."><source src="clips/terrace.mp4" type="video/mp4"></video>
+      <span class="live">On the page</span></div>
+      <figcaption>La Table at sunset. Look at the glasses.</figcaption>
+    </figure></div>
+    <div class="tq-prompts">
+      <article class="pc">
+        <header><span class="pc-tag">Prompt to copy</span><span class="pc-tool">Claude Code or Codex</span></header>
+        <h4>What gives it away?</h4>
+        <div class="pc-text"><p>Look at <mark>[the terrace after dinner]</mark> like a detective. What gives it away as a 3D scene and not a real place where people just were? List the five details that feel staged: too clean, too full, too lined up, too new. Then fix them so it feels lived in.</p><p>For example, after dinner the glasses shouldn’t all be full. Leave a last sip in each one, at different heights.</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <article class="sk">
+        <header><span class="pc-tag">Skills behind it</span><a class="pc-tool" href="#skills">Meng To’s skills library</a></header>
+        <ul>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/3d/3d-high-poly-models" target="_blank" rel="noopener">3d-high-poly-models ↗</a><p>Smooth silhouettes and real bevels for things you see up close. Here, the curve of each glass.</p></li>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/procedural-film/light-photorealistic-threejs-sets" target="_blank" rel="noopener">light-photorealistic-threejs-sets ↗</a><p>Takes a 3D set toward a photograph through scale, wear, grounding and light. Here, the color of the wine as the light goes through it.</p></li>
+        </ul>
+      </article>
+      <aside class="watch"><b>What to watch for</b><p>The model rarely finds these on its own. It can fix them in minutes once you name them. Dust in the sun, a bird over the roof, a shadow that moves: one or two per scene is enough.</p></aside>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="tq" id="horizon">
+  <div class="tq-head"><span class="num">12</span><div><p class="kick">Secondary on purpose</p><h2>The horizon<span class="dot">.</span></h2></div></div>
+  <p class="def">Everything else is 3D, so a flat background at the edge of the world would look strange. But the horizon is secondary, so I chose a less polished style on purpose: soft ridges and small silhouettes of trees and houses with a bit of haze, so it fits the main scene instead of competing with it. A silhouette is a shape you read only by its outline. Atmospheric haze is the air between you and far things, which makes them paler and bluer the farther they are.</p>
+  <div class="say"><span>silhouette</span><span>atmospheric haze</span></div>
+  <div class="tq-grid">
+    <div class="tq-media">
+      <div class="pair">
+        <figure class="clip"><div class="frame"><img src="stills/v1-table.jpg" alt="Version 1: the terrace with flat pink hills behind it." loading="lazy" width="960" height="600"></div><figcaption><b>Version 1</b>Flat hills, one color</figcaption></figure>
+        <figure class="clip"><div class="frame"><img src="stills/today-table.jpg" alt="The terrace today with ridges fading into haze behind it." loading="lazy" width="1280" height="800"></div><figcaption><b>Today</b>Ridges, silhouettes, haze</figcaption></figure>
+      </div>
+    </div>
+    <div class="tq-prompts">
+      <article class="pc">
+        <header><span class="pc-tag">Prompt to copy</span><span class="pc-tool">Claude Code or Codex</span></header>
+        <h4>A horizon that doesn’t compete</h4>
+        <div class="pc-text"><p>Add a horizon all around the world so there’s no flat background at the edge. Keep it secondary: soft ridges, small silhouettes of trees and a few houses, with atmospheric haze so the far ridges get paler and bluer. Less detailed than the main scene on purpose, so it doesn’t compete. Match the light and the time of day of each chapter.</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <article class="sk">
+        <header><span class="pc-tag">Skills behind it</span><a class="pc-tool" href="#skills">Meng To’s skills library</a></header>
+        <ul>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/3d/3d-sky-background" target="_blank" rel="noopener">3d-sky-background ↗</a><p>A sky that matches the camera, with haze at the horizon and the sun where the light really comes from.</p></li>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/web-design/threejs-landscape" target="_blank" rel="noopener">threejs-landscape ↗</a><p>The same landscape skill as the vineyard. Here, the natural contours of the ridges.</p></li>
+        </ul>
+      </article>
+      <aside class="watch"><b>What to watch for</b><p>The first trees came out as dark cutouts with stars shining through the ridge. Look at the horizon at every time of day the page has, not only the nice one.</p></aside>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="tq" id="interface">
+  <div class="tq-head"><span class="num">13</span><div><p class="kick">A design on top, not a template</p><h2>The interface<span class="dot">.</span></h2></div></div>
+  <p class="def">A great 3D scene with a template on top still looks like a template. So I asked for complete designs on top of the same scene, ended up with six and picked the botanical one, because it looks like something a family winery would actually print. A type pairing is two typefaces that work together (here a serif for the headlines and a clean sans for the text). A color palette is the handful of colors the whole page uses. Button styles are how every button looks and reacts.</p>
+  <div class="say"><span>type pairing</span><span>color palette</span><span>button styles</span></div>
+  <div class="tq-grid">
+    <div class="tq-media"><figure class="clip">
+      <div class="frame"><video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="clips/card.jpg" aria-label="The Grand Vin comes off the shelf and a printed tasting card opens with the price and an Add to order button."><source src="clips/card.mp4" type="video/mp4"></video>
+      <span class="live">On the page</span></div>
+      <figcaption>Tasting notes on the Grand Vin. The card, the type and the button all come from the same design.</figcaption>
+    </figure></div>
+    <div class="tq-prompts">
+      <article class="pc">
+        <header><span class="pc-tag">Prompt to copy</span><span class="pc-tool">The whole interface</span></header>
+        <h4>Complete designs on the same scene</h4>
+        <div class="pc-text"><p>Design a complete interface on top of the same 3D scene, as if a real <mark>[family winery]</mark> had printed it. Give me three different editions, each with its own type pairing, color palette and button styles, plus the navigation, the chapter titles and one card. Keep the scene, the camera and the copy the same so I only judge the design. Put them behind a switch so I can flip between them.</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <article class="pc">
+        <header><span class="pc-tag">Prompt to copy</span><span class="pc-tool">The buttons</span></header>
+        <h4>No generic buttons</h4>
+        <div class="pc-text"><p>The buttons look generic. Give me five different ways to do <mark>[Book a visit]</mark> and <mark>[See the wines]</mark> that belong to this page, made from its own materials, not pills with a glow. Show each one at rest, on hover and when pressed, on desktop and phone.</p></div>
+        <p class="pc-note">The first button an AI gives you will always look generic. Mine came from options too.</p>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <article class="sk">
+        <header><span class="pc-tag">Skill behind it</span><a class="pc-tool" href="#skills">Meng To’s skills library</a></header>
+        <ul>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/web-design/sylva-field-guide-layout" target="_blank" rel="noopener">sylva-field-guide-layout ↗</a><p>A botanical field-guide layout: thin vertical rules, large light type, chapter labels like specimen captions.</p></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="tq" id="hero">
+  <div class="tq-head"><span class="num">14</span><div><p class="kick">The first thing anyone sees</p><h2>The hero<span class="dot">.</span></h2></div></div>
+  <p class="def">I turned a static hero into an immersive one, one detail at a time. First the light: rays through the window with dust floating in them, the same light shafts and dust motes as the cellar. Then mouse parallax: move the mouse and the scene shifts a little, and closer things move more, which gives it depth. The headline floats a little with a soft shadow on each side, so it feels like it’s in the room with the bottle. And a small light glows on the button, so your eye goes to the first thing you can click.</p>
+  <div class="say"><span>light shafts</span><span>dust motes</span><span>mouse parallax</span><span>soft shadows</span><span>idle motion</span></div>
+  <div class="tq-grid">
+    <div class="tq-media">
+      <figure class="clip">
+        <div class="frame"><video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="clips/hero.jpg" aria-label="The hero: a bottle and a glass of red wine in a sunlit studio, the camera drifting slowly closer."><source src="clips/hero.mp4" type="video/mp4"></video>
+        <span class="live">On the page</span></div>
+        <figcaption>The hero today, before you scroll. The camera drifts in on its own.</figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="frame"><img src="stills/v1-hero.jpg" alt="Version 1: a bottle on a dark gradient with a plain headline." loading="lazy" width="640" height="400">
+        <span class="live">Version 1</span></div>
+        <figcaption>Version 1. A bottle on a dark gradient, a static image.</figcaption>
+      </figure>
+    </div>
+    <div class="tq-prompts">
+      <article class="pc">
+        <header><span class="pc-tag">Prompt to copy</span><span class="pc-tool">Claude Code or Codex</span></header>
+        <h4>One detail at a time</h4>
+        <div class="pc-text"><p>Turn this static hero into an immersive one, one detail at a time, and show me each one before the next:</p><ul><li>light shafts through the window, with dust motes drifting in them</li><li>mouse parallax: the scene shifts a little with the pointer, and closer things move more</li><li>a soft shadow on each side of the headline and a slow idle motion, so it feels like it’s in the room</li><li>a small glow on the main button</li></ul><p>Keep it subtle. Nothing should move fast. Keep it still for people who prefer reduced motion.</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <article class="sk">
+        <header><span class="pc-tag">Skills behind it</span><a class="pc-tool" href="#skills">Meng To’s skills library</a></header>
+        <ul>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/3d/3d-sky-rays" target="_blank" rel="noopener">3d-sky-rays ↗</a><p>The rays through the window, the same skill as the cellar’s beam.</p></li>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/web-design/ambient-section-particles" target="_blank" rel="noopener">ambient-section-particles ↗</a><p>A light layer of floating particles in one section, paused when you can’t see it. Here, the dust.</p></li>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/web-design/add-mouse-driven-orbit" target="_blank" rel="noopener">add-mouse-driven-orbit ↗</a><p>Small, damped camera moves from the mouse, so the hero has depth without turning into a 3D viewer.</p></li>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/web-design/beautiful-shadows" target="_blank" rel="noopener">beautiful-shadows ↗</a><p>Layered soft shadows that make a panel or a line of text sit in the space.</p></li>
+        </ul>
+      </article>
+      <aside class="watch"><b>What to watch for</b><p>The same words work in every scene. Take any one of these away and the hero goes back to a basic static image.</p></aside>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="tq" id="word-reveal">
+  <div class="tq-head"><span class="num">15</span><div><p class="kick">One headline style everywhere</p><h2>Staggered word reveal<span class="dot">.</span></h2></div></div>
+  <p class="def">The words of a headline come in one after another, with a small delay between each. I picked one style for the headlines and kept it the same everywhere on the page, so every chapter feels like part of the same thing.</p>
+  <div class="say"><span>staggered word reveal</span></div>
+  <div class="tq-grid">
+    <div class="tq-media"><figure class="clip">
+      <div class="frame"><video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="clips/year.jpg" aria-label="The year in the vineyard: bare vines, then green rows, with the chapter titles coming in."><source src="clips/year.mp4" type="video/mp4"></video>
+      <span class="live">On the page</span></div>
+      <figcaption>L’Année, the year in the vine rows. The same vineyard from the label, from winter to harvest, with its titles coming in.</figcaption>
+    </figure></div>
+    <div class="tq-prompts">
+      <article class="pc">
+        <header><span class="pc-tag">Prompt to copy</span><span class="pc-tool">Claude Code or Codex</span></header>
+        <h4>One reveal for the whole page</h4>
+        <div class="pc-text"><p>Pick one headline animation for the whole page: a staggered word reveal, where the words fade and rise into place one after another with a short delay. Use it on every chapter title the same way, with the same timing. Show the words at once for people who prefer reduced motion.</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <article class="sk">
+        <header><span class="pc-tag">Skill behind it</span><a class="pc-tool" href="#skills">Meng To’s skills library</a></header>
+        <ul>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/web-design/staggered-word-reveal" target="_blank" rel="noopener">staggered-word-reveal ↗</a><p>Headlines where each word fades and rises into place once it comes into view.</p></li>
+        </ul>
+      </article>
+      <aside class="watch"><b>What to watch for</b><p>Three different text animations on one page look like a template sampler. One, everywhere, looks designed.</p></aside>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="tq" id="performance">
+  <div class="tq-head"><span class="num">16</span><div><p class="kick">The last thing I did</p><h2>Performance<span class="dot">.</span></h2></div></div>
+  <p class="def">The rule here is to measure first, and tell the model it’s not allowed to touch how it looks, otherwise it’ll make it faster by making it worse. Frame rate is how many pictures a second the page draws (60 is smooth). Draw calls are how many separate jobs the computer sends to the graphics card each frame. Payload size is how much a visitor has to download before the page works.</p>
+  <div class="say"><span>frame rate</span><span>draw calls</span><span>payload size</span></div>
+  <div class="tq-grid">
+    <div class="tq-media"><div class="facts">
+      <p class="kick">Measured before and after, 16 December</p>
+      <dl>
+        <div><dt>The page’s own files</dt><dd>836 KB</dd><small>Sent compressed, from 2.41 MB. Smaller than one photo on your phone</small></div>
+        <div><dt>The whole tab</dt><dd>1.39 MB</dd><small>With Three.js and the fonts, from 2.95 MB</small></div>
+        <div><dt>Pixels unchanged</dt><dd>99.996%</dd><small>78 matched frames, desktop and phone</small></div>
+        <div><dt>Frame rate</dt><dd>55 / 60</dd><small>About 55 fps on desktop, 60 on a phone layout. That barely moved</small></div>
+      </dl>
+      <p class="facts-note">Measured on my M1 Max in headless Chrome, served with compression. The phone layout is emulated, not a real phone. The gain was size, not speed.</p>
+    </div></div>
+    <div class="tq-prompts">
+      <article class="pc">
+        <header><span class="pc-tag">Prompt to copy</span><span class="pc-tool">Claude Code or Codex</span></header>
+        <h4>Faster, without making it worse</h4>
+        <div class="pc-text"><p>Make this page faster without changing how it looks. First measure: the load time, what a visitor downloads (payload size), the frame rate while scrolling on desktop and phone, and the draw calls in the heaviest chapters. Save a copy of the page as it is.</p><p>Then fix the biggest cost. You’re not allowed to lower the resolution, the shadows, the lighting or any detail. Prove it with the same screenshots before and after at the same scroll points, and show me the numbers side by side.</p></div>
+        <button class="copy" type="button">Copy prompt</button>
+      </article>
+      <article class="sk">
+        <header><span class="pc-tag">Skills behind it</span><a class="pc-tool" href="#skills">Meng To’s skills library</a></header>
+        <ul>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/codex/optimize-web-animations" target="_blank" rel="noopener">optimize-web-animations ↗</a><p>Finds what slows a page down, pauses animation that’s off screen and checks before and after.</p></li>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/game-development/optimize-threejs-games" target="_blank" rel="noopener">optimize-threejs-games ↗</a><p>Profiles a three.js scene (frame time, draw calls, geometry) without changing how it plays.</p></li>
+          <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/3d/3d-retina-resolution" target="_blank" rel="noopener">3d-retina-resolution ↗</a><p>Keeps the 3D sharp on Retina screens, with measured fallbacks when the machine can’t keep up.</p></li>
+        </ul>
+      </article>
+      <aside class="watch"><b>What to watch for</b><p>Read the honest numbers. The average frame rate barely changed, and the report said so. A fix that only looks good in the average usually moved the problem somewhere else.</p></aside>
+    </div>
+  </div>
+</section>
+
+<!-- words -->
+<section class="words" id="words">
+  <div class="tq-head"><div><p class="kick">Every word from the video</p><h2>Words to know<span class="dot">.</span></h2></div></div>
+  <p class="def">You don’t need to remember any of these. One sentence each, and the wording to put in your prompt.</p>
+  <div class="word-grid">
+    <article class="word"><h3>Render to texture</h3><p>Drawing the 3D scene into an image the page can use somewhere else, instead of straight to the screen.</p><p class="use">Say: <i>render the world from this camera to a texture</i></p><a href="#label-trick">01 The label trick</a></article>
+    <article class="word"><h3>Shader</h3><p>A small program that decides the color of every pixel.</p><p class="use">Say: <i>write a shader that…</i></p><a href="#label-trick">01 The label trick</a></article>
+    <article class="word"><h3>Ink outline shader</h3><p>A shader that draws a pen line wherever one thing sits in front of another, so a 3D render looks drawn.</p><p class="use">Say: <i>an ink outline shader on the depth edges</i></p><a href="#label-trick">01 The label trick</a></article>
+    <article class="word"><h3>Hatching</h3><p>Little parallel pen strokes artists use to shade a drawing. Cross-hatching is two layers for darker shadows.</p><p class="use">Say: <i>hatching for the shadows</i></p><a href="#label-trick">01 The label trick</a></article>
+    <article class="word"><h3>Watercolor wash</h3><p>Color that blooms in like wet paint, with a darker edge where it’s still wet.</p><p class="use">Say: <i>a watercolor wash transition</i></p><a href="#ink-dispersal">03 The drawing turns real</a></article>
+    <article class="word"><h3>Ink dispersal</h3><p>Lines or text that break into particles and blow away, showing what’s underneath.</p><p class="use">Say: <i>ink dispersal, the lines lift off on the wind</i></p><a href="#ink-dispersal">03 The drawing turns real</a></article>
+    <article class="word"><h3>Pointillism</h3><p>A picture made of tiny dots of color.</p><p class="use">Say: <i>a pointillism transition, the lines break into dots</i></p><a href="#ink-dispersal">03 The drawing turns real</a></article>
+    <article class="word"><h3>Procedural texture</h3><p>A surface written as rules in code instead of loaded as a photo, painted when the page opens.</p><p class="use">Say: <i>procedural textures, no image files</i></p><a href="#procedural-textures">04 Textures in code</a></article>
+    <article class="word"><h3>Roughness</h3><p>How shiny or matte each spot of a surface is.</p><p class="use">Say: <i>with roughness, so the wet stone shines and the dry stone doesn’t</i></p><a href="#procedural-textures">04 Textures in code</a></article>
+    <article class="word"><h3>Normal map</h3><p>The small bumps that make a flat surface catch the light like it has relief.</p><p class="use">Say: <i>with a normal map</i></p><a href="#procedural-textures">04 Textures in code</a></article>
+    <article class="word"><h3>Skill</h3><p>A recipe file your AI follows, with steps someone already tested and polished for one kind of thing.</p><p class="use">Say: <i>use the proper skill for each element</i></p><a href="#skills-library">05 Use the skills library</a></article>
+    <article class="word"><h3>Instancing</h3><p>Drawing many copies of the same object in one go, so hundreds of plants don’t slow the page down.</p><p class="use">Say: <i>instance the vines</i></p><a href="#vineyard">06 The vineyard</a></article>
+    <article class="word"><h3>Random variation</h3><p>Giving every copy its own small differences, from a seed number, so nothing looks copied and pasted.</p><p class="use">Say: <i>random variation on every vine, from a seed</i></p><a href="#vineyard">06 The vineyard</a></article>
+    <article class="word"><h3>Wind sway</h3><p>Plants moving a little in one shared breeze.</p><p class="use">Say: <i>wind sway, one breeze for everything</i></p><a href="#vineyard">06 The vineyard</a></article>
+    <article class="word"><h3>Volumetric light</h3><p>Light you can see in the air, like a beam through a window in a dusty room.</p><p class="use">Say: <i>volumetric light through the window</i></p><a href="#cellar">08 The cellar</a></article>
+    <article class="word"><h3>Light shafts</h3><p>The visible beams themselves, also called god rays or sun shafts.</p><p class="use">Say: <i>light shafts from the window</i></p><a href="#cellar">08 The cellar</a></article>
+    <article class="word"><h3>Dust motes</h3><p>Tiny specks of dust floating in a beam of light.</p><p class="use">Say: <i>dust motes in the beam and nowhere else</i></p><a href="#cellar">08 The cellar</a></article>
+    <article class="word"><h3>Lived-in details</h3><p>Small things that prove someone was just there: a last sip, a chair pushed back, a hat on a peg.</p><p class="use">Say: <i>add lived-in details</i></p><a href="#lived-in">11 The detail pass</a></article>
+    <article class="word"><h3>Silhouette</h3><p>A shape you read only by its outline, usually dark against a light sky.</p><p class="use">Say: <i>small silhouettes of trees and houses on the ridges</i></p><a href="#horizon">12 The horizon</a></article>
+    <article class="word"><h3>Atmospheric haze</h3><p>The air between you and far things, which makes them paler and bluer the farther they are.</p><p class="use">Say: <i>atmospheric haze on the far ridges</i></p><a href="#horizon">12 The horizon</a></article>
+    <article class="word"><h3>Type pairing</h3><p>Two typefaces that work together, usually one for headlines and one for text.</p><p class="use">Say: <i>a type pairing that fits a family winery</i></p><a href="#interface">13 The interface</a></article>
+    <article class="word"><h3>Color palette</h3><p>The handful of colors the whole page uses, and nothing else.</p><p class="use">Say: <i>a color palette of four colors</i></p><a href="#interface">13 The interface</a></article>
+    <article class="word"><h3>Button styles</h3><p>How every button looks at rest, on hover and when pressed.</p><p class="use">Say: <i>button styles that belong to this page</i></p><a href="#interface">13 The interface</a></article>
+    <article class="word"><h3>Mouse parallax</h3><p>When you move the mouse the scene shifts a little, and closer things move more, which gives it depth.</p><p class="use">Say: <i>subtle mouse parallax</i></p><a href="#hero">14 The hero</a></article>
+    <article class="word"><h3>Soft shadows</h3><p>Shadows with blurred edges, so text or objects sit in the space instead of floating on it.</p><p class="use">Say: <i>a soft shadow on each side of the headline</i></p><a href="#hero">14 The hero</a></article>
+    <article class="word"><h3>Idle motion</h3><p>A slow movement while nobody is touching anything, so the page feels alive.</p><p class="use">Say: <i>a slow idle motion on the headline</i></p><a href="#hero">14 The hero</a></article>
+    <article class="word"><h3>Staggered word reveal</h3><p>The words of a headline coming in one after another, with a small delay between each.</p><p class="use">Say: <i>a staggered word reveal on every title</i></p><a href="#word-reveal">15 Staggered word reveal</a></article>
+    <article class="word"><h3>Frame rate</h3><p>How many pictures a second the page draws. 60 looks smooth, under 30 looks choppy.</p><p class="use">Say: <i>measure the frame rate while scrolling</i></p><a href="#performance">16 Performance</a></article>
+    <article class="word"><h3>Draw calls</h3><p>The separate jobs the computer sends to the graphics card each frame. Fewer is usually faster.</p><p class="use">Say: <i>count the draw calls in the heaviest chapter</i></p><a href="#performance">16 Performance</a></article>
+    <article class="word"><h3>Payload size</h3><p>How much a visitor has to download before the page works.</p><p class="use">Say: <i>cut the payload size without changing the look</i></p><a href="#performance">16 Performance</a></article>
+  </div>
+</section>
+
+<!-- skills -->
+<section class="skills" id="skills">
+  <div class="tq-head"><div><p class="kick">Meng To’s skills library</p><h2>The skills, by part<span class="dot">.</span></h2></div></div>
+  <p class="def">These are the 18 skills named in the video, grouped by the part of the page they worked on. Each link opens the skill as it was the day I wrote this sheet. To use them, give your AI the repo with <a href="#skills-library">the message in 05</a>.</p>
+  <p class="sk-repo"><a href="https://github.com/MengTo/Skills" target="_blank" rel="noopener">MengTo/Skills on GitHub ↗</a><span>301 skills · links pinned to commit <i style="font-style:normal;text-transform:none">d78598e</i></span></p>
+  <div class="sk-grid">
+    <div class="skg"><h3>The vineyard</h3><ul>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/web-design/threejs-landscape" target="_blank" rel="noopener">threejs-landscape ↗</a><span>A live landscape with ground colored by slope and instanced plants in the wind.</span></li>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/game-development/texture-3d-game-landscapes" target="_blank" rel="noopener">texture-3d-game-landscapes ↗</a><span>Believable ground between grass, gravel and rock, with no visible repeats.</span></li>
+    </ul></div>
+    <div class="skg"><h3>The house</h3><ul>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/3d/3d-modular-buildings" target="_blank" rel="noopener">3d-modular-buildings ↗</a><span>Buildings that hold up from far away and up close at the door.</span></li>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/3d/3d-wood-material" target="_blank" rel="noopener">3d-wood-material ↗</a><span>Wood in code, for the oak doors and shutters.</span></li>
+    </ul></div>
+    <div class="skg"><h3>The cellar</h3><ul>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/game-development/build-ultra-realistic-game-interiors" target="_blank" rel="noopener">build-ultra-realistic-game-interiors ↗</a><span>Rooms that stay photoreal while the camera moves.</span></li>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/3d/3d-wood-material" target="_blank" rel="noopener">3d-wood-material ↗</a><span>The barrels.</span></li>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/3d/3d-sky-rays" target="_blank" rel="noopener">3d-sky-rays ↗</a><span>The beam of sun through the window.</span></li>
+    </ul></div>
+    <div class="skg"><h3>The glass</h3><ul>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/3d/3d-high-poly-models" target="_blank" rel="noopener">3d-high-poly-models ↗</a><span>The smooth curve of each glass, close up.</span></li>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/procedural-film/light-photorealistic-threejs-sets" target="_blank" rel="noopener">light-photorealistic-threejs-sets ↗</a><span>The color of the wine as the light goes through it.</span></li>
+    </ul></div>
+    <div class="skg"><h3>The horizon</h3><ul>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/3d/3d-sky-background" target="_blank" rel="noopener">3d-sky-background ↗</a><span>A sky that matches the camera, with haze at the horizon.</span></li>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/web-design/threejs-landscape" target="_blank" rel="noopener">threejs-landscape ↗</a><span>The natural contours of the far ridges.</span></li>
+    </ul></div>
+    <div class="skg"><h3>The hero</h3><ul>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/3d/3d-sky-rays" target="_blank" rel="noopener">3d-sky-rays ↗</a><span>The rays through the studio window.</span></li>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/web-design/ambient-section-particles" target="_blank" rel="noopener">ambient-section-particles ↗</a><span>The dust floating in them.</span></li>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/web-design/add-mouse-driven-orbit" target="_blank" rel="noopener">add-mouse-driven-orbit ↗</a><span>The mouse parallax.</span></li>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/web-design/beautiful-shadows" target="_blank" rel="noopener">beautiful-shadows ↗</a><span>The soft shadows around the headline.</span></li>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/web-design/staggered-word-reveal" target="_blank" rel="noopener">staggered-word-reveal ↗</a><span>The way every headline comes in.</span></li>
+    </ul></div>
+    <div class="skg"><h3>The interface</h3><ul>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/web-design/sylva-field-guide-layout" target="_blank" rel="noopener">sylva-field-guide-layout ↗</a><span>The botanical edition: thin rules, light type, specimen captions.</span></li>
+    </ul></div>
+    <div class="skg"><h3>Scoring a scene</h3><ul>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/workflow/workflow-score-to-target" target="_blank" rel="noopener">workflow-score-to-target ↗</a><span>Score out of 10, fix what scored low, repeat until it reaches your target.</span></li>
+    </ul></div>
+    <div class="skg"><h3>Performance</h3><ul>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/codex/optimize-web-animations" target="_blank" rel="noopener">optimize-web-animations ↗</a><span>Finds what slows the page and proves the fix.</span></li>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/game-development/optimize-threejs-games" target="_blank" rel="noopener">optimize-threejs-games ↗</a><span>Frame time, draw calls and budgets for a three.js scene.</span></li>
+      <li><a class="sk-name" href="https://github.com/MengTo/Skills/tree/d78598e2100ea55bae02f509e84ed9a31c154fd4/agent-skills/3d/3d-retina-resolution" target="_blank" rel="noopener">3d-retina-resolution ↗</a><span>Sharp 3D on Retina screens, with measured fallbacks.</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- tools -->
+<section class="tools" id="tools">
+  <div class="tq-head"><div><p class="kick">What I used</p><h2>Tools and skills<span class="dot">.</span></h2></div></div>
+  <div class="tool-grid">
+    <div class="tool"><h3>Three.js</h3><p>A free JavaScript library for 3D inside a web page, with nothing to install. You can start with a single cube in a few lines, then add lights, shadows, materials and cameras.</p><p><a href="https://threejs.org" target="_blank" rel="noopener">threejs.org ↗</a> · <a href="https://threejs.org/examples/" target="_blank" rel="noopener">the examples ↗</a> · <a href="https://threejs.org/manual/#en/creating-a-scene" target="_blank" rel="noopener">the manual ↗</a></p><p>This page runs three.js r160, with GSAP and SplitText for the text and Lenis for the smooth scroll.</p></div>
+    <div class="tool"><h3>The skills library</h3><p>Meng To’s free skills on GitHub, over 300 of them, with new ones every few days. The one resource that completely changed how my 3D scenes look.</p><p><a href="https://github.com/MengTo/Skills" target="_blank" rel="noopener">github.com/MengTo/Skills ↗</a></p></div>
+    <div class="tool"><h3>The models and the plan</h3><p>Opus 5.5 in Claude Code got me the first version and the structure. GPT-6.3 Astra in Codex did the part you’re looking at: all the code textures, the realism and the polish.</p><p>I’m on the $200 plan. For this kind of 3D I wouldn’t go under the $100 one, because polishing eats a lot of usage.</p></div>
+    <div class="tool"><h3>ThreeUI</h3><p>Where I look for inspiration: Three.js landing pages, heroes, scenes and buttons. You can copy a prompt, remix a template with your AI or ask it how something was done. There’s an MCP too.</p><p><a href="https://threeui.com?via=sam" target="_blank" rel="sponsored noopener">threeui.com ↗</a> · it’s my affiliate link</p></div>
+    <div class="tool"><h3>Taste</h3><p>The one you can’t download. I browse a lot of sites from well-known companies and award galleries, every week. It doesn’t happen overnight, it’s a skill like any other.</p></div>
+    <div class="tool"><h3>Time</h3><p>About two weeks of actual work, from the first prompt on 23 November to the approved page on 16 December. I took my time, because with 3D a rush shows in the details.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <figure class="clip">
+    <div class="frame"><img src="stills/today-night.jpg" alt="The house on the hill at night, its windows lit." loading="lazy" width="1280" height="800">
+    <span class="live">The last chapter</span></div>
+    <figcaption>La Nuit, the house at night, the end of the page.</figcaption>
+  </figure>
+  <div class="end-grid">
+    <div><h2>Take one idea<span class="dot">.</span></h2>
+    <p>Find something flat that already belongs to your idea, a label, a ticket or an album cover. Ask for the 3D world behind it and let the first version be basic. Then every time something feels off, ask for three options, pick one and have it score itself out of 10.</p></div>
+    <div class="end-notes">
+      <p><a href="../">Open the page ↗</a> It runs in the browser, best on a laptop.</p>
+      <p>Made by me with Opus 5.5 in Claude Code and GPT-6.3 Astra in Codex. Clos Ardelle is made up: the family, the four wines, the prices and the email address.</p>
+      <p>The page here is the compiled version. Its source isn’t public yet, I’m teaching it first.</p>
+      <p>The clips are from the page itself, recorded in Chrome. The version 1 pictures are from 23 November.</p>
+    </div>
+  </div>
+</footer>
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Copy buttons. Paragraphs are separated by a blank line, list items start with a dash.
+  const textOf = box => [...box.children].map(el => el.tagName === 'UL'
+    ? [...el.children].map(li => '- ' + li.textContent.trim()).join('\n')
+    : el.textContent.trim()).filter(Boolean).join('\n\n');
+  const copyText = async t => {
+    try { await navigator.clipboard.writeText(t); return true; }
+    catch (e) {
+      const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0';
+      document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} a.remove(); return ok;
+    }
+  };
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+    const ok = await copyText(textOf(b.closest('.pc').querySelector('.pc-text')));
+    b.textContent = ok ? 'Copied' : 'Select the text to copy';
+    b.classList.toggle('done', ok);
+    clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = 'Copy prompt'; b.classList.remove('done'); }, 1800);
+  }));
+
+  // Clips: only the one most in view plays, so the page never runs several videos at once.
+  const vids = [...document.querySelectorAll('video[data-auto]')];
+  const seen = new Map();
+  const pick = () => {
+    let best = null, top = 0;
+    seen.forEach((r, v) => { if (r > top) { top = r; best = v; } });
+    vids.forEach(v => {
+      if (v === best && top > .3) { if (v.preload === 'none') v.preload = 'auto'; if (v.paused) v.play().catch(() => {}); }
+      else if (!v.paused) v.pause();
+    });
+  };
+  if (reduced) vids.forEach(v => { v.controls = true; v.loop = false; });
+  else {
+    const io = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.intersectionRatio)); pick(); }, { threshold: [0, .15, .3, .5, .7, .9, 1] });
+    vids.forEach(v => io.observe(v));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) vids.forEach(v => v.pause()); else pick(); });
+  }
+})();
+</script>
+</body>
+</html>

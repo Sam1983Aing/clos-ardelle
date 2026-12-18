@@ -1,0 +1,1 @@
+import{engine as r}from"./estate-ink.js";let o;self.onmessage=({data:e})=>{try{e.canvas?o=r(e.canvas,e.view,s=>self.postMessage(s),e.pencil):(o?.(e),e.stop&&self.close())}catch(s){self.postMessage({event:"error",detail:s.message})}};

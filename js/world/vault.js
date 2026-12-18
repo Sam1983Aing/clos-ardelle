@@ -1,0 +1,57 @@
+const e=`
+uniform float species;
+void main(){
+  float slab=step(1.5,species), rubble=step(.5,species)-slab;
+  vec2 p=coord;
+  float broad=cloud(p,5.), bed=noiseT(p,vec2(19.,53.)), grit=grain(p,487.)+.54*grain(p,833.);
+  float crust=cloud(p,94.);
+  vec2 warp=vec2(noiseT(p,vec2(41.,24.)),bed)+.58*vec2(grit,crust)+.66*vec2(crust,grit);
+  float want=mix(.0051,.009,rubble)-.0028*slab;
+  vec2 q=p+want*warp;
+  float ny=8.-rubble-4.*slab;
+  float row=floor(q.y*ny);
+  float line=mod(row,ny);
+  float nx=floor(4.65+2.7*rubble+2.1*dice(vec2(line,5.1))-1.45*slab);
+  vec2 c=vec2(q.x*nx+.48*mod(row,2.)+.26*dice(vec2(line,8.)),q.y*ny);
+  float col=floor(c.x);
+  vec2 stepSize=vec2(nx,ny);
+  vec2 f=fract(c);
+  vec2 cell=vec2(mod(col,nx),line);
+  vec2 seed=vec2(dice(cell+.1),dice(cell+2.));
+  float width=.075+.059*rubble;
+  float a=width*(seed.x-.5);
+  float b=width*(dice(vec2(mod(col+1.,nx),line)+.1)-.5);
+  if(f.x<a){ f.x++;col--;b=a;a=0.; }
+  if(f.x>1.+b){ f.x--;col++;a=b;b=0.; }
+  cell.x=mod(col,nx);
+  vec2 e=vec2(min(f.x-a,1.+b-f.x)/nx,min(f.y,1.-f.y)/ny);
+  float dist=min(e.x,e.y);
+  float random=dice(cell+3.3)-.5;
+  float aggregate=cloud(p+random*.106,35.);
+  float spall=smoothstep(.18,.66,aggregate*.68+crust+.22*grit);
+  float gap=.0028+.0021*rubble-.0012*slab;
+  float point=1.-smoothstep(.0002,gap+.001,dist);
+  float bevel=1.-smoothstep(.0006,.004+.004*rubble+spall*(.008+.006*rubble),dist);
+  float scallops=1.-smoothstep(.003,.025+.02*rubble,dist);
+  float pores=smoothstep(.34,.68,grit+.46*aggregate-.46*bed);
+  float silt=noiseT(p+.012*aggregate,vec2(19.,175.));
+  float fossils=1.-smoothstep(.006,.092,abs(aggregate+.58*bed+.22*grit));
+  float flecks=.074*grit-.112*pores+.058*crust+.049*silt;
+  float base=.544+.24*random+.072*broad+.11*bed+.08*aggregate;
+  float etch=cloud(p+.0033*broad,17.)+.42*aggregate+.24*crust;
+  float fossil=1.-smoothstep(.038,.283,abs(etch));
+  float ledge=smoothstep(.11,.56,etch+.49*bed+.46*grit);
+  float scratch=1.-smoothstep(.004,.031,abs(etch+.09*grit));
+  float pigment=base+flecks+.069*fossils-.19*bevel-.17*scallops*spall;
+  pigment+=.12*fossil-.14*ledge-.14*scratch+.11*etch+.111*bed+.125*crust;
+  float lime=1.-max(rubble,slab);
+  float block=cloud(p+.047*random,24.)+.53*grain(p,47.)+.2*crust;
+  pigment+=lime*(.13*random-.23*spall+.142*block-.064*pores);
+  float grout=.49-.23*slab-.23*rubble+.18*grit+.08*broad;
+  pigment=mix(pigment,grout,point);
+  float relief=mix(.074*broad+.098*aggregate+.046*crust+.04*grit-.11*pores+.07*bed, .044*grit,point);
+  relief+=.054*random-.29*bevel-.115*point-.096*scallops*spall;
+  relief+=.072*fossil-.113*ledge-.06*scratch+.16*etch+.047*crust;
+  relief+=lime*(.26*block-.24*bevel-.17*pores-.17*point-.27*spall);
+  gl_FragColor=vec4(pigment,.702+relief,1.-.32*bevel-.16*pores-.15*scallops,.72+.12*grain(p,47.)+.17*point+.086*crust-.23*slab);
+}`,l={white_sandstone_bricks:{field:e,index:0,normal:6.42,lo:[.074,.055,.037],hi:[.754,.706,.633]},medieval_blocks_06:{field:e,index:1,normal:4.34,lo:[.048,.029,.016],hi:[.522,.418,.303]},red_sandstone_pavement:{field:e,index:2,normal:3.65,lo:[.04,.021,.014],hi:[.415,.35,.287]}};export{l as vaultSet};

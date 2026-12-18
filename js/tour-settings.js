@@ -1,0 +1,1 @@
+const e=new URLSearchParams(globalThis.location?.search??""),r=(e.get("edition")??"herbier")==="herbier"&&!e.has("tex")&&!e.has("cellar"),o=r||e.get("tex")==="code",t=r||e.get("cellar")==="reserve",a=r?2:1,c=1;export{a as chapterEntrance,o as proceduralTour,t as reserveTour,c as shelfCaption};

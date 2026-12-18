@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Clos Ardelle, a concept page. Third-party notices are in NOTICE.txt. -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Clos Ardelle · Wine drawn from one hill</title>
+<meta name="description" content="Clos Ardelle, a family estate on a limestone hill above the Rhône. Step through the label into the hill, the family, the year, the chai, four wines and the long table." />
+<script src="js/loader-glass.js"></script>
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500,501,600&f[]=alpino@300,400,500&display=swap" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&amp;family=Poiret+One&amp;display=swap" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="button-options.css" />
+<link rel="stylesheet" href="type-options.css" />
+<link rel="stylesheet" href="visit.css" />
+<link rel="stylesheet" href="famille-options.css" />
+<link rel="stylesheet" href="loader-glass.css" />
+<link rel="stylesheet" href="opening-ui.css" />
+<link rel="stylesheet" href="editions.css" />
+<link rel="stylesheet" href="estate-controls.css" />
+<script src="js/head-options.js"></script>
+<script src="js/type-options.js"></script>
+<script src="js/editions.js"></script>
+<link rel="stylesheet" href="js/world/feuillets.css" />
+<script src="js/estate-studies.js" defer></script>
+<script>/[?&]soil=(now|a|b|c)(&|$)/.test(location.search)&&document.documentElement.classList.add("soil-legacy");</script>
+<script>/[?&]famille=now(&|$)/.test(location.search)||document.documentElement.classList.add("fam-opt");</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="js/main.js"></script>
+<script src="js/order.js" defer></script>
+<script src="js/opening-ui.js" defer></script>
+<script src="js/estate-controls.js" defer></script>
+<script src="js/button-options.js"></script>
+</head>
+<body class="on-light">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cut" aria-hidden="true"></div>
+<div class="curtain" aria-hidden="true"></div>
+<div class="loader" aria-hidden="true">
+<span class="loader__name">Clos Ardelle</span>
+<span class="loader__rule"><i data-count-bar></i></span>
+<span class="loader__count" data-count>000</span>
+</div>
+<script>window.ArdelleLoader?.mount?.();</script>
+<header class="topbar">
+<a class="wordmark" href="#top" data-go="0">Clos Ardelle</a>
+<button id="menu" type="button" aria-label="Chapter menu" aria-controls="chapters" aria-expanded="false">
+<i></i><i></i>
+</button>
+<nav id="chapters" class="topbar__nav" aria-label="Chapters">
+<a href="#coteau" data-go="2">Le Coteau</a>
+<a href="#famille" data-go="3">La Famille</a>
+<a href="#annee" data-go="4">L’Année</a>
+<a href="#chai" data-go="5">Le Chai</a>
+<a href="#vins" data-go="6">Les Vins</a>
+<a href="#table" data-go="7">La Table</a>
+</nav>
+<div class="topbar__end">
+<button class="link link--top order-toggle" type="button" data-cta="secondary" data-order-toggle aria-expanded="false" aria-controls="order" hidden><span>Order (0)</span></button>
+<a class="book" href="#table" data-go="7">Book a visit <span aria-hidden="true">↗</span></a>
+</div>
+</header>
+<div class="order" id="order" role="dialog" aria-labelledby="order-title" data-lenis-prevent hidden>
+<div class="order__head">
+<p class="order__title" id="order-title">Your order</p>
+<button class="order__close" type="button" data-cta="secondary" data-order-close>Close</button>
+</div>
+<ul class="order__lines" data-order-lines></ul>
+<p class="order__total"><span>Total</span><i></i><span data-order-total>€0</span></p>
+<p class="order__note">Shipping across the EU and the UK, 6 bottles or more. Nothing is paid here. The cellar writes back to confirm.</p>
+<a class="tag tag--sm order__send" href="mailto:cellar@closardelle.com" data-cta="primary" data-order-send><span>Request this order</span></a>
+</div>
+<aside class="progress" aria-hidden="true">
+<span class="progress__num">00</span>
+<span class="progress__track"><i class="progress__fill"></i></span>
+<span class="progress__name">La bouteille</span>
+</aside>
+<main id="top">
+<section class="ch ch--hero" data-ch="0">
+<div class="stick">
+<div class="opening-frame">
+<div class="copy copy--hero" data-range="-1,0.16">
+<div class="origin" lang="fr" data-reveal>Vallée du Rhône <i aria-hidden="true"></i> Depuis 1911</div>
+<h1 class="display">
+<span data-reveal>A family</span>
+<span data-reveal>wine from</span>
+<span data-reveal>one <em>hill.</em></span>
+</h1>
+<p class="lede" data-reveal>Our family has tended this limestone ridge for four generations. Every bottle carries a pen drawing of the hill.</p>
+<div class="actions" data-reveal>
+<a class="primary" href="#table" data-go="7">Book a visit
+<svg viewBox="0 0 36 14" width="36" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 7H34M27 1L34 7 27 13"/></svg>
+<i aria-hidden="true"></i>
+</a>
+<a class="wines" href="#vins" data-go="6">See the wines</a>
+</div>
+</div>
+</div>
+<dl class="hero-meta" data-range="-1,0.16">
+<div data-reveal><dt>Cuvée</dt><dd>Grand Vin 2021</dd></div>
+<div data-reveal><dt>Cépages</dt><dd>Syrah, Grenache, Mourvèdre</dd></div>
+</dl>
+<a class="scroll-cue explore" href="#coteau" data-go="2" data-range="-1,0.08">
+<span data-reveal>Explore the vineyard
+<svg viewBox="0 0 12 30" aria-hidden="true"><path d="M6 0V28M1 22L6 28 11 22" fill="none" stroke="currentColor"/></svg>
+</span>
+</a>
+</div>
+</section>
+<section class="ch ch--label" data-ch="1">
+<div class="stick">
+<div class="copy copy--aside" data-range="0.22,0.62">
+<h2 class="h2 h2--sm" data-split>Drawn from the vines below the house.</h2>
+</div>
+<div class="copy copy--paper" data-range="0.96,1.4">
+<h2 class="h2" data-split>This is the hill.</h2>
+</div>
+</div>
+</section>
+<section class="ch ch--coteau" id="coteau" data-ch="2">
+<div class="stick">
+<div class="copy copy--left copy--scrim copy--long" data-range="1.78,2.06" data-range-legacy="1.78,2.42">
+<h2 class="h2" data-split>Forty centimetres of red clay, then limestone all the way down.</h2>
+<p class="body" data-reveal>The old roots go through the clay and into the cracks of the rock, six metres for the 1958 rows. In a hot August that's where the water is, and where the freshness in the glass comes from.</p>
+<p class="facts" data-reveal>42 hectares <span>·</span> 280 m <span>·</span> facing south</p>
+</div>
+<ol class="visit" aria-label="A visit under the vines" hidden>
+<li class="stop" data-stop="pit">
+<p class="stop__kicker">Under the vines</p>
+<p class="stop__fig">2 m</p>
+<h3 class="stop__title">A pit, dug to read the ground</h3>
+<p class="stop__body">Growers dig one before they plant, to see the soil from the side. Paul dug this one by hand, as deep as a spade will go.</p>
+</li>
+<li class="stop" data-stop="clay">
+<p class="stop__kicker">Under the vines · 1 of 4</p>
+<p class="stop__fig">0 to 40 cm</p>
+<h3 class="stop__title">Red clay</h3>
+<p class="stop__body">Red from the iron in it. It holds water and food, and the fine roots feed here.</p>
+<p class="stop__more">It is what is left of the limestone after rain dissolved it, over a very long time. Geologists call it terra rossa. The pale stones in it are limestone too, and they keep the surface from crusting.</p>
+</li>
+<li class="stop" data-stop="rubble">
+<p class="stop__kicker">Under the vines · 2 of 4</p>
+<p class="stop__fig">40 to 80 cm</p>
+<h3 class="stop__title">Broken limestone</h3>
+<p class="stop__body">Frost split the rock into plates and gravel. Rain runs straight through it, so the roots never sit in water.</p>
+<p class="stop__more">After a storm this layer drains in a few hours. Vines hate wet feet, and on a slope that drains like this they live longer.</p>
+</li>
+<li class="stop" data-stop="lime">
+<p class="stop__kicker">Under the vines · 3 of 4</p>
+<p class="stop__fig">From 80 cm</p>
+<h3 class="stop__title">Limestone, in beds</h3>
+<p class="stop__body">Mud and shells from a warm, shallow sea, pressed into stone millions of years ago. It is full of tiny pores and holds water like a sponge.</p>
+<p class="stop__more">The beds are split by joints and cracks. Those cracks are the only way down through the rock, and the roots find every one of them.</p>
+</li>
+<li class="stop" data-stop="root">
+<p class="stop__kicker">Under the vines · 4 of 4</p>
+<p class="stop__fig">1958</p>
+<h3 class="stop__title">Henri's root</h3>
+<p class="stop__body">This vine was planted by Henri. Its root crossed the clay, found a crack in the rock and followed it down.</p>
+<p class="stop__more">Roots go where water went before them, and the older the vine, the deeper they reach. That is why the old rows hold up in a dry year, and why they make the Grand Vin.</p>
+</li>
+<li class="stop" data-stop="down">
+<p class="stop__kicker">Deeper</p>
+<p class="stop__fig">2 m, and on</p>
+<h3 class="stop__title">The spade stops here. The root doesn't.</h3>
+<p class="stop__body">It keeps to the same crack, bed after bed of stone, further than anyone could dig.</p>
+</li>
+<li class="stop" data-stop="water">
+<p class="stop__kicker">Deeper</p>
+<p class="stop__fig">6 m</p>
+<h3 class="stop__title">Water, in August</h3>
+<p class="stop__body">By August the clay up top is dry as brick. Down here the rock is still damp, so the vine drinks slowly and the grapes ripen slowly. That is the freshness you taste in the glass.</p>
+</li>
+</ol>
+</div>
+</section>
+<div class="ch-walk" aria-hidden="true"></div>
+<section class="ch ch--famille" id="famille" data-ch="3">
+<div class="stick">
+<div class="copy copy--left copy--scrim" data-range="2.93,3.38" data-range-phone="2.93,3.06" data-range-legacy="2.7,3.38" data-range-phone-legacy="2.7,3.06" data-range-fam="2.93,3.112" data-range-phone-fam="2.93,3.045">
+<h2 class="h2" data-split>Four generations, the same rows.</h2>
+<p class="body" data-reveal>Émile walled the clos in 1911. His son Marius built the chai from the hill's own stone, and Henri planted the rows we still pick. Today Claire makes the wine and her brother Paul looks after the vines.</p>
+</div>
+<figure class="copy copy--quote" data-range="2.96,3.38" data-range-phone="3.08,3.4" data-range-legacy="2.86,3.38" data-range-fam="2.96,3.112" data-range-phone-fam="3.05,3.116">
+<blockquote data-reveal><p>“My grandfather tasted every row before he picked it. I still do, and I still get one wrong about once a year.”</p></blockquote>
+<figcaption data-reveal>Claire Roustan</figcaption>
+</figure>
+<ol class="visit visit--fam" aria-label="Inside the house, then the year in the rows" hidden>
+<li class="stop" data-stop="emile">
+<p class="stop__kicker">The harvest door · 1911 to 1929</p>
+<p class="stop__fig">19 dates</p>
+<h3 class="stop__title">Émile, in ink</h3>
+<p class="stop__body">He began it the autumn he walled the clos: the first day of picking, written on the door frame of the room where the pickers ate.</p>
+</li>
+<li class="stop" data-stop="marius">
+<p class="stop__kicker">The harvest door · 1930 to 1957</p>
+<p class="stop__fig">28 dates</p>
+<h3 class="stop__title">Marius, in a careful hand</h3>
+<p class="stop__body">He kept it going through the chai years and the war. His dates all fall in the first week of October.</p>
+</li>
+<li class="stop" data-stop="henri">
+<p class="stop__kicker">The harvest door · 1958 to 2008</p>
+<p class="stop__fig">51 dates</p>
+<h3 class="stop__title">Henri, in pencil</h3>
+<p class="stop__body">Almost all of them in early October. One sits in mid-August: 2003, the summer the heat came early and stayed.</p>
+</li>
+<li class="stop" data-stop="claire">
+<p class="stop__kicker">The harvest door · since 2009</p>
+<p class="stop__fig">3 weeks</p>
+<h3 class="stop__title">Claire</h3>
+<p class="stop__body">Her dates are in early September, about three weeks before her grandfather's. The grapes ripen sooner now, so she picks sooner.</p>
+</li>
+<li class="stop" data-stop="label">
+<p class="stop__kicker">Beside the door</p>
+<p class="stop__fig">1 spot</p>
+<h3 class="stop__title">The drawing on every bottle</h3>
+<p class="stop__body">It is this house, seen from one place: the foot of the rows, looking up the alley. Step into it.</p>
+</li>
+<li class="stop" data-stop="year">
+<p class="stop__kicker">L'année</p>
+<h3 class="stop__title">A whole year for one harvest.</h3>
+<p class="stop__body">The same rows, from the same spot, January to September.</p>
+</li>
+<li class="stop" data-stop="jan">
+<p class="stop__kicker">January</p>
+<p class="stop__fig">2 buds</p>
+<h3 class="stop__title">Pruning</h3>
+<p class="stop__body">Every spur is cut back to two buds. Two buds make two shoots, and each shoot carries about two bunches. The harvest is decided here, in the cold.</p>
+<p class="stop__more">Paul burns the cut canes in a barrow he pushes along the row, about six weeks for forty-two hectares. With the leaves gone you can see the knot just above the ground on every trunk: Syrah grafted by hand onto an American root, as almost every vine has been since phylloxera ate Europe's roots in the late 1800s.</p>
+</li>
+<li class="stop" data-stop="apr">
+<p class="stop__kicker">April</p>
+<p class="stop__fig">10 °C</p>
+<h3 class="stop__title">Budbreak</h3>
+<p class="stop__body">Once the days average about ten degrees, the buds swell and split. One clear night of frost now can take half a parcel.</p>
+</li>
+<li class="stop" data-stop="jun">
+<p class="stop__kicker">June</p>
+<p class="stop__fig">10 days</p>
+<h3 class="stop__title">Flowering</h3>
+<p class="stop__body">The flowers are tiny, green, and pollinate themselves. For about ten days the rows smell faintly of honey.</p>
+<p class="stop__more">Cold rain or wind in those days and the flowers fail to set. Grenache is the most fragile. Growers call it coulure.</p>
+</li>
+<li class="stop" data-stop="aug">
+<p class="stop__kicker">August</p>
+<p class="stop__fig">45 days</p>
+<h3 class="stop__title">Véraison</h3>
+<p class="stop__body">About 45 days before harvest, the berries turn black. Their juice runs almost clear. The skins give the wine its colour as it ferments.</p>
+<p class="stop__more">Sugar goes up, acidity comes down, the seeds turn brown. Paul cuts off the bunches that turned late, so the rest ripen together.</p>
+</li>
+<li class="stop" data-stop="sep">
+<p class="stop__kicker">September</p>
+<p class="stop__fig">12 parcels</p>
+<h3 class="stop__title">Harvest</h3>
+<p class="stop__body">Claire walks the rows every morning and tastes. Soft skins, brown crunchy seeds, juice that is sweet and still fresh. Each parcel is picked on its own day.</p>
+</li>
+</ol>
+</div>
+</section>
+<div class="ch-house" aria-hidden="true"></div>
+<section class="ch ch--annee" id="annee" data-ch="4">
+<div class="stick">
+<div class="copy copy--year" data-range="3.55,4.45" data-range-fam="-9,-8">
+<div class="copy--scrim year__head">
+<h2 class="h2" data-split>A whole year for one harvest.</h2>
+</div>
+<ol class="months" data-reveal>
+<li data-month><strong>January</strong><span>Pruning by hand, six weeks for forty-two hectares.</span></li>
+<li data-month><strong>April</strong><span>Bud break.</span></li>
+<li data-month><strong>June</strong><span>Ten days when the rows smell of honey.</span></li>
+<li data-month><strong>August</strong><span>The grapes turn.</span></li>
+<li data-month><strong>September</strong><span>We pick at dawn, before the heat, into small crates.</span></li>
+</ol>
+</div>
+</div>
+</section>
+<div class="ch-year" aria-hidden="true"></div>
+<section class="ch ch--chai" id="chai" data-ch="5">
+<div class="stick">
+<div class="copy copy--left copy--scrim" data-range="4.74,5.36" data-range-fam="4.85,5.36">
+<h2 class="h2" data-split>Eighteen months in oak, at thirteen degrees.</h2>
+<p class="body" data-reveal>Marius built it in 1924 from the stone he cleared for the vines. Six hundred and forty barrels, cooled by walls a metre thick and nothing else. At the back, behind the grille, one case of every vintage since 1961.</p>
+</div>
+</div>
+</section>
+<section class="ch ch--vins" id="vins" data-ch="6">
+<div class="stick">
+<div class="copy copy--wines" data-range="5.62,6.3">
+<div class="carte carte--wines">
+<h2 class="h2" data-split>Four wines, one soil.</h2>
+<ul class="carte__list wines">
+<li class="wine" data-wine="grand-vin" data-name="Grand Vin 2021, rouge" data-price="48" data-reveal>
+<p class="wine__head"><span class="carte__name">Grand Vin 2021, rouge</span><i></i><span class="carte__price">€48</span></p>
+<div class="wine__body">
+<dl class="wine__facts">
+<div><dt>Grapes</dt><dd>50% Syrah, 35% Grenache, 15% Mourvèdre. Planted in 1958. 18 months in oak.</dd></div>
+<div><dt>Notes</dt><dd>Black cherry, garrigue, crushed stone. Fine tannins. Drink 2026–2040.</dd></div>
+<div><dt>With</dt><dd>Lamb with thyme, a daube</dd></div>
+</dl>
+<button class="tag tag--sm wine__add" type="button" data-cta="primary" data-add aria-pressed="false"><span>Add to order</span></button>
+</div>
+</li>
+<li class="wine" data-wine="les-murets" data-name="Les Murets 2022, rouge" data-price="24" data-reveal>
+<p class="wine__head"><span class="carte__name">Les Murets 2022, rouge</span><i></i><span class="carte__price">€24</span></p>
+<div class="wine__body">
+<dl class="wine__facts">
+<div><dt>Grapes</dt><dd>Grenache and Syrah from the rows along the walls. 12 months in old foudres</dd></div>
+<div><dt>Notes</dt><dd>Fresh raspberry and pepper. Best enjoyed young.</dd></div>
+<div><dt>With</dt><dd>Lamb chops hot off the grill</dd></div>
+</dl>
+<button class="tag tag--sm wine__add" type="button" data-cta="primary" data-add aria-pressed="false"><span>Add to order</span></button>
+</div>
+</li>
+<li class="wine" data-wine="coteau-blanc" data-name="Coteau Blanc 2023" data-price="29" data-reveal>
+<p class="wine__head"><span class="carte__name">Coteau Blanc 2023</span><i></i><span class="carte__price">€29</span></p>
+<div class="wine__body">
+<dl class="wine__facts">
+<div><dt>Grapes</dt><dd>Roussanne, Grenache blanc, Clairette</dd></div>
+<div><dt>Notes</dt><dd>Pear, fennel, a salty finish</dd></div>
+<div><dt>With</dt><dd>Fish, goat's cheese</dd></div>
+</dl>
+<button class="tag tag--sm wine__add" type="button" data-cta="primary" data-add aria-pressed="false"><span>Add to order</span></button>
+</div>
+</li>
+<li class="wine" data-wine="rose-de-la-table" data-name="Rosé de la Table 2024" data-price="17" data-reveal>
+<p class="wine__head"><span class="carte__name">Rosé de la Table 2024</span><i></i><span class="carte__price">€17</span></p>
+<div class="wine__body">
+<dl class="wine__facts">
+<div><dt>Grapes</dt><dd>Cinsault and Grenache, pressed straight away</dd></div>
+<div><dt>Notes</dt><dd>Pale, dry, white peach</dd></div>
+<div><dt>With</dt><dd>July tomatoes with fresh basil</dd></div>
+</dl>
+<button class="tag tag--sm wine__add" type="button" data-cta="primary" data-add aria-pressed="false"><span>Add to order</span></button>
+</div>
+</li>
+</ul>
+<p class="carte__practical" data-reveal>Library vintages and magnums go to the allocation first. Shipping across the EU and the UK, 6 bottles or more.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="ch ch--table" id="table" data-ch="7">
+<div class="stick">
+<div class="copy copy--visit" data-range="6.84,7.4">
+<div class="carte">
+<h2 class="h2" data-split>Come up the hill.</h2>
+<ul class="carte__list">
+<li data-reveal><span class="carte__name">Cellar tasting<small>Five wines under the vault, poured by the people who made them. 60 min, 2 to 10 guests.</small></span><i></i><span class="carte__price">€35</span></li>
+<li data-reveal><span class="carte__name">Vines &amp; chai walk<small>Up the rows to the wall, then into the barrel hall. 90 min, Tuesday to Saturday.</small></span><i></i><span class="carte__price">€55</span></li>
+<li data-reveal><span class="carte__name">The long table<small>Dinner on this terrace at sunset, with older vintages. Fridays, May to September.</small></span><i></i><span class="carte__price">€140</span></li>
+<li data-reveal><span class="carte__name">Harvest week<small>Pick, sort and press with the team in late September. 3 days, 12 guests.</small></span><i></i><span class="carte__price">€420</span></li>
+<li data-reveal><span class="carte__name">Private events<small>Weddings and gatherings among the vines, up to 120 guests.</small></span><i></i><span class="carte__price">on request</span></li>
+</ul>
+<p class="carte__practical" data-reveal>Tuesday to Sunday, 10h to 18h. 25 minutes from Avignon. Book two weeks ahead. Tastings are for 18 and over.</p>
+<a class="tag" href="mailto:cellar@closardelle.com?subject=Book%20a%20visit" data-cta="primary" data-reveal><span>Book a visit</span></a>
+</div>
+</div>
+</div>
+</section>
+<footer class="ch ch--nuit" id="nuit" data-ch="8">
+<div class="stick">
+<div class="copy copy--footer" data-range="7.72,9">
+<h2 class="display" data-split>Taste it where it grows.</h2>
+<p class="body" data-reveal>The allocation: two shipments a year, in April and October, 6 or 12 bottles chosen by Claire. Library releases first, and a seat at the harvest table.</p>
+<div class="cta" data-reveal>
+<a class="link" href="mailto:cellar@closardelle.com?subject=The%20allocation" data-cta="secondary">Join the allocation</a>
+<a class="tag tag--night" href="mailto:cellar@closardelle.com?subject=Book%20a%20visit" data-cta="primary"><span>Book a visit</span></a>
+</div>
+</div>
+<div class="corners" data-range="7.72,9">
+<span data-reveal>43°55′ N, 4°48′ E</span>
+<span class="cellar-contact" data-reveal>
+<a href="mailto:cellar@closardelle.com">cellar@closardelle.com</a>
+<span class="social"><svg aria-hidden="true" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="16" height="16" rx="4.5"/><circle cx="10" cy="10" r="3.8"/><circle cx="14.9" cy="5.3" r=".45"/></svg>Instagram</span>
+</span>
+<span data-reveal>© 2026 Clos Ardelle. Please enjoy responsibly.</span>
+</div>
+</div>
+</footer>
+</main>
+</body>
+</html>

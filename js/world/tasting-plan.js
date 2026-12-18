@@ -1,0 +1,23 @@
+import{reserveTour as s}from"../tour-settings.js";const l=s,n=l?.018:0,t={candle:[-.053,.139],stem:[.009,.008],bottle:[-.039,-.153],cork:[.037,-.073],angle:.47},a=o=>"vec2("+o.map(e=>e.toFixed(5)).join(",")+")",r=`
+  vec2 stem=p-${a(t.stem)}, base=p-${a(t.bottle)};
+  vec2 lamp=p-${a(t.candle)}, stop=p-${a(t.cork)};
+  vec2 axis=${a([Math.sin(t.angle),Math.cos(t.angle)])};
+  float corkDist=length(stop-axis*clamp(dot(stop,axis),-.021,.021));
+  float fall=min(length(base)-.030,length(lamp)-.040);
+  float contact=(.07+.93*smoothstep(.001,.031,fall))*(.12+.88*smoothstep(.0,.016,corkDist));
+  vec2 sunward=vec2(.94,-.342), crossway=vec2(.342,.94);
+  vec2 pen=base-sunward*clamp(dot(base,sunward),.0,.24);
+  float longCast=1.-smoothstep(.012,.057,length(pen));
+  float shadowDistance=length(lamp-sunward*clamp(dot(lamp,sunward),.0,.10));
+  contact*=1.-.45*longCast-.3*(1.-smoothstep(.01,.037,shadowDistance));
+  float ring=length(stem), spread=max(.0021,min(.009,fwidth(ring)));
+  contact*=.27+.73*smoothstep(.018,.057,ring);
+  contact*=.42+.58*smoothstep(.0003,spread,abs(ring-.0352));
+  diffuseColor.rgb*=contact;
+  aRough+=.28*(1.-contact);
+  float tail=dot(stem,sunward), lateral=dot(stem,crossway);
+  float bow=length(vec2(.56*(tail-.102),lateral));
+  float ray=exp(-abs(bow-.024)*251.)+.61*exp(-abs(lateral+.004)*272.);
+  ray*=smoothstep(.030,.077,tail)*(1.-smoothstep(.086,.158,tail));
+  diffuseColor.rgb+=vec3(.34,.013,.006)*ray;
+`;export{n as headLift,l as reservePour,t as service,r as serviceShade};

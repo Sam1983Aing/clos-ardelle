@@ -1,0 +1,1 @@
+.ch-house,.ch-year{display:none}html.fam-opt .ch-house{display:block;height:var(--house, 190svh);height:round(var(--house, 190svh),1px)}html.fam-opt .ch-year{display:block;height:var(--yearH, 120svh);height:round(var(--yearH, 120svh),1px)}html:not(.fam-opt) .visit--fam{display:none!important}.visit--fam .stop__kicker{white-space:nowrap}
